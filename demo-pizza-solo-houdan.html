@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizza Solo Houdan — HOUDAN (Maquette de démonstration)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { color: #1f2937; line-height: 1.6; background: #ffffff; }
+    .demo-banner { background: #111827; color: #f9fafb; text-align: center; padding: 10px 16px; font-size: 13px; }
+    .demo-banner span { color: #fbbf24; font-weight: 700; }
+    header { background: #ffffff; border-bottom: 1px solid #e5e7eb; padding: 18px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: sticky; top: 0; z-index: 10; }
+    .logo { font-size: 20px; font-weight: 800; color: #451A03; text-transform: uppercase; letter-spacing: 0.5px; }
+    .btn { display: inline-block; background: #B45309; color: #ffffff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: opacity 0.2s; }
+    .btn:hover { opacity: 0.9; }
+    .btn-outline { background: transparent; border: 2px solid #ffffff; color: #ffffff; }
+    .hero { background: linear-gradient(135deg, #451A03 0%, #0f172a 100%); color: #ffffff; padding: 72px 5%; text-align: center; }
+    .badge { display: inline-block; background: rgba(255,255,255,0.15); padding: 6px 14px; border-radius: 50px; font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(28px, 4vw, 44px); margin-bottom: 16px; line-height: 1.2; }
+    .hero p { max-width: 640px; margin: 0 auto 28px; font-size: 18px; color: #e5e7eb; }
+    .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .section { padding: 64px 5%; max-width: 1100px; margin: 0 auto; }
+    .section-title { text-align: center; font-size: 28px; color: #451A03; margin-bottom: 40px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .card { background: #FEF3C7; border: 1px solid #e5e7eb; border-radius: 12px; padding: 28px; }
+    .card h3 { color: #451A03; margin-bottom: 10px; font-size: 19px; }
+    .info-box { background: #f8fafc; border-radius: 14px; padding: 36px; border: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; align-items: center; }
+    footer { background: #451A03; color: #d1d5db; text-align: center; padding: 32px 5%; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    ✨ Maquette de démonstration créée sur-mesure par <span>L'Enseigne Digitale</span> — Prête à être mise en ligne sous 7 jours
+  </div>
+
+  <header>
+    <div class="logo">Pizza Solo Houdan</div>
+    <a href="tel:0986782840" class="btn">📞 09 86 78 28 40</a>
+  </header>
+
+  <section class="hero">
+    <div class="badge">Fait Maison & Produits Frais • ⭐ 4.1/5 (168 avis) sur Google</div>
+    <h1>Pizza Solo Houdan<br>à HOUDAN</h1>
+    <p>Découvrez nos spécialités artisanales préparées chaque jour avec passion au cœur de HOUDAN.</p>
+    <div class="hero-actions">
+      <a href="tel:0986782840" class="btn">Appeler maintenant</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Pizza%20Solo%20Houdan%2026%20Rue%20d'Epernon%2C%2078550%20Houdan%2C%20France" target="_blank" class="btn btn-outline">📍 Voir sur Google Maps</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Nos Engagements & Services</h2>
+    <div class="grid">
+      
+        <div class="card">
+          <h3>Production Artisanale Quotidienne</h3>
+          <p>Des recettes authentiques élaborées sur place avec des produits sélectionnés.</p>
+        </div>
+      
+        <div class="card">
+          <h3>Sur Place ou à Emporter</h3>
+          <p>Commandez facilement par téléphone pour gagner du temps lors de votre passage.</p>
+        </div>
+      
+        <div class="card">
+          <h3>Événements & Commandes Spéciales</h3>
+          <p>Plateaux, gâteaux ou formules groupes sur réservation.</p>
+        </div>
+      
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="info-box">
+      <div>
+        <h3 style="color: #451A03; font-size: 22px; margin-bottom: 8px;">Nous contacter ou nous rendre visite</h3>
+        <p><strong>Adresse :</strong> 26 Rue d'Epernon, 78550 Houdan, France</p>
+        <p><strong>Téléphone :</strong> 09 86 78 28 40</p>
+        <p style="margin-top: 8px; color: #4b5563;">Intervention et accueil sur HOUDAN (78550) et les communes voisines.</p>
+      </div>
+      <div style="text-align: center;">
+        <a href="tel:0986782840" class="btn" style="width: 100%; margin-bottom: 12px;">📞 Contacter Pizza Solo Houdan</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Pizza%20Solo%20Houdan%2026%20Rue%20d'Epernon%2C%2078550%20Houdan%2C%20France" target="_blank" style="color: #451A03; font-weight: 600; text-decoration: underline;">Ouvrir l'itinéraire GPS →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Pizza Solo Houdan</strong> — 26 Rue d'Epernon, 78550 Houdan, France</p>
+    <p style="margin-top: 8px; font-size: 12px; opacity: 0.8;">Exemple de site vitrine conçu par L'Enseigne Digitale</p>
+  </footer>
+</body>
+</html>
