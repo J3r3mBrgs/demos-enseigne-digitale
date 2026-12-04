@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Belle arbre — Paysagiste</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary:#15803d; --dark:#052e16; --light:#f0fdf4; --border:#bbf7d0; --accent:#22c55e; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
+    html { scroll-behavior:smooth; }
+    body { color:#1f2937; line-height:1.65; background:#fff; }
+    .preview-bar { background:#0f172a; color:#f8fafc; text-align:center; padding:10px 16px; font-size:13px; }
+    .preview-bar strong { color:#fbbf24; }
+    header { background:rgba(255,255,255,0.97); backdrop-filter:blur(10px); border-bottom:1px solid #e2e8f0; padding:16px 6%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; position:sticky; top:0; z-index:50; }
+    .brand { font-size:22px; font-weight:800; color:var(--primary); letter-spacing:-0.5px; }
+    nav { display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+    nav a { text-decoration:none; color:#334155; font-weight:600; font-size:14px; }
+    nav a:hover { color:var(--primary); }
+    .btn { display:inline-block; background:var(--primary); color:#fff; padding:13px 26px; border-radius:10px; text-decoration:none; font-weight:700; font-size:15px; box-shadow:0 8px 20px rgba(0,0,0,0.15); transition:transform 0.15s,opacity 0.2s; }
+    .btn:hover { transform:translateY(-2px); opacity:0.95; }
+    .hero { background:linear-gradient(135deg,rgba(15,23,42,0.82),rgba(15,23,42,0.62)),url('https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; color:#fff; padding:120px 6% 100px; text-align:center; }
+    .badge { display:inline-block; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.32); backdrop-filter:blur(6px); padding:8px 20px; border-radius:50px; font-size:13px; font-weight:600; margin-bottom:22px; }
+    .hero h1 { font-size:clamp(34px,4.8vw,56px); font-weight:800; line-height:1.14; max-width:860px; margin:0 auto 20px; letter-spacing:-1px; }
+    .hero p { max-width:660px; margin:0 auto 36px; font-size:18px; color:#f1f5f9; }
+    .hero-btns { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+    .btn-white { background:#fff; color:#0f172a; }
+    .trust-strip { background:var(--dark); color:#fff; padding:22px 6%; display:flex; justify-content:center; gap:42px; flex-wrap:wrap; font-size:14px; font-weight:600; }
+    .trust-strip span { display:flex; align-items:center; gap:8px; }
+    .section { padding:84px 6%; max-width:1140px; margin:0 auto; }
+    .section-head { text-align:center; max-width:660px; margin:0 auto 52px; }
+    .tag { text-transform:uppercase; font-size:12px; font-weight:800; letter-spacing:1.5px; color:var(--primary); margin-bottom:8px; }
+    .section-title { font-size:34px; font-weight:800; color:#0f172a; letter-spacing:-0.6px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:28px; }
+    .card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:32px; box-shadow:0 10px 30px rgba(15,23,42,0.05); transition:transform 0.2s,box-shadow 0.2s; }
+    .card:hover { transform:translateY(-5px); box-shadow:0 16px 36px rgba(15,23,42,0.09); }
+    .card-icon { width:56px; height:56px; background:var(--light); border:1px solid var(--border); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:28px; margin-bottom:20px; }
+    .card h3 { font-size:20px; font-weight:700; margin-bottom:12px; color:#0f172a; }
+    .card p { color:#475569; font-size:15px; }
+    .atouts-band { background:#f8fafc; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; }
+    .atout-item { display:flex; gap:16px; align-items:flex-start; background:#fff; padding:26px; border-radius:14px; border:1px solid #e2e8f0; box-shadow:0 4px 14px rgba(15,23,42,0.03); }
+    .atout-icon { font-size:24px; background:var(--light); padding:10px; border-radius:10px; }
+    .atout-item strong { display:block; font-size:17px; color:#0f172a; margin-bottom:4px; }
+    .atout-item p { font-size:14px; color:#475569; }
+    .review-card { background:var(--light); border:1px solid var(--border); border-radius:16px; padding:28px; }
+    .stars { color:#f59e0b; font-size:18px; margin-bottom:12px; }
+    .review-card p { font-style:italic; color:#1e293b; font-size:15px; }
+    .review-author { margin-top:16px; font-weight:700; font-size:13px; color:var(--primary); }
+    .contact-box { background:linear-gradient(135deg,var(--dark),var(--primary)); color:#fff; border-radius:20px; padding:48px; display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:36px; align-items:center; }
+    .contact-box h2 { font-size:28px; margin-bottom:18px; }
+    .contact-box p { margin-bottom:10px; color:#e2e8f0; font-size:15px; }
+    .cta-card { background:#fff; color:#0f172a; padding:32px; border-radius:16px; text-align:center; }
+    footer { background:#0f172a; color:#94a3b8; text-align:center; padding:36px 6%; font-size:14px; }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">✨ Maquette sur-mesure conçue pour <strong>Le Belle arbre</strong> par <strong>L'Enseigne Digitale</strong></div>
+  <header>
+    <div class="brand">Le Belle arbre</div>
+    <nav>
+      <a href="#prestations">Prestations</a>
+      <a href="#engagements">Engagements</a>
+      <a href="#avis">Avis</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:0680943985" class="btn">📞 06 80 94 39 85</a>
+    </nav>
+  </header>
+  <section class="hero">
+    <div class="badge">Paysagiste • 2 Chemin de Chardonneret</div>
+    <h1>Transformez votre extérieur en havre de nature</h1>
+    <p>Nous créons des jardins sur-mesure, alliant esthétique, respect de l’environnement et bien‑être, pour embellir chaque espace extérieur de votre vie</p>
+    <div class="hero-btns">
+      <a href="tel:0680943985" class="btn btn-white">📞 Appeler maintenant</a>
+      <a href="#prestations" class="btn">Découvrir nos prestations</a>
+    </div>
+  </section>
+  <div class="trust-strip">
+    <span>✅ Devis gratuit & sans engagement</span>
+    <span>📍 Intervention sur 2 Chemin de Chardonneret</span>
+    <span>⭐ Artisans qualifiés & réactifs</span>
+  </div>
+  <section id="prestations" class="section">
+    <div class="section-head"><div class="tag">Savoir-faire</div><h2 class="section-title">Nos Prestations & Spécialités</h2></div>
+    <div class="grid-3"><div class="card"><div class="card-icon">🌿</div><h3>Entretien espace vert</h3><p>Nous assurons un suivi régulier de vos pelouses, massifs et haies pour qu’ils restent impeccables toute l’année. Notre approche éco‑responsable garantit une végétation saine sans produits chimiques nocifs.</p></div><div class="card"><div class="card-icon">🌱</div><h3>Création de jardin</h3><p>De la conception à la réalisation, nous dessinons des espaces uniques qui reflètent vos envies et votre environnement. Chaque projet intègre des plantes locales pour un écosystème harmonieux et durable.</p></div><div class="card"><div class="card-icon">🛠️</div><h3>Travaux extérieurs</h3><p>Nous réalisons installations d’irrigation, éclairage paysager et aménagements de terrasses avec un souci du détail. Nos interventions sont rapides, propres et respectueuses de votre cadre de vie.</p></div></div>
+  </section>
+  <section id="engagements" class="atouts-band">
+    <div class="section">
+      <div class="section-head"><div class="tag">Pourquoi nous choisir</div><h2 class="section-title">L'exigence au service de vos projets</h2></div>
+      <div class="grid-3"><div class="atout-item"><span class="atout-icon">🌿</span><div><strong>Expertise bio</strong><p>Nous maîtrisons les techniques de jardinage biologique pour un résultat esthétique et respectueux de la nature.</p></div></div><div class="atout-item"><span class="atout-icon">🤝</span><div><strong>Proximité locale</strong><p>Basés près de chez vous, nous intervenons rapidement et connaissons les spécificités du climat régional.</p></div></div><div class="atout-item"><span class="atout-icon">🎨</span><div><strong>Design sur‑mesure</strong><p>Chaque projet est pensé comme une œuvre d’art, alliant fonctionnalité et beauté pour sublimer votre extérieur.</p></div></div></div>
+    </div>
+  </section>
+  <section id="avis" class="section">
+    <div class="section-head"><div class="tag">Satisfaction</div><h2 class="section-title">Ce que disent nos clients</h2></div>
+    <div class="grid-3"><div class="review-card"><div class="stars">★★★★★</div><p>« Vos meilleurs témoignages clients seront mis en avant ici pour rassurer vos futurs contacts dès leur arrivée sur le site. »</p><div class="review-author">Emplacement réservé • Vos avis Google</div></div><div class="review-card"><div class="stars">★★★★★</div><p>« Partagez l’expérience de vos clients locaux sur la qualité de vos interventions, votre ponctualité et vos conseils. »</p><div class="review-author">Emplacement réservé • Retours chantiers</div></div><div class="review-card"><div class="stars">★★★★★</div><p>« Un espace dédié pour valoriser votre réputation à 2 Chemin de Chardonneret et déclencher davantage d’appels. »</p><div class="review-author">Emplacement réservé • Recommandations</div></div></div>
+    
+  </section>
+  <section id="contact" class="section" style="padding-top:0;">
+    <div class="contact-box">
+      <div>
+        <h2>Infos Pratiques & Horaires</h2>
+        <p><strong>📍 Secteur d'intervention :</strong> 2 Chemin de Chardonneret</p>
+        <p><strong>📞 Téléphone direct :</strong> 06 80 94 39 85</p>
+        <p><strong>🕒 Horaires :</strong><br>Lundi au Vendredi 8h - 18h</p>
+      </div>
+      <div class="cta-card">
+        <h3 style="font-size:22px;margin-bottom:10px;">Un projet ou un devis ?</h3>
+        <p style="color:#475569;margin-bottom:22px;">Échangeons directement par téléphone pour étudier votre besoin.</p>
+        <a href="tel:0680943985" class="btn" style="width:100%;">📞 06 80 94 39 85</a>
+      </div>
+    </div>
+  </section>
+  <footer><p>© 2026 <strong>Le Belle arbre</strong> — Proposition sur-mesure réalisée par <strong>L'Enseigne Digitale</strong></p></footer>
+</body>
+</html>
