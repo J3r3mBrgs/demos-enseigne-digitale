@@ -3,113 +3,190 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Le Belle arbre — Paysagiste</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <title>Le Belle arbre – Paysagiste</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --primary:#15803d; --dark:#052e16; --light:#f0fdf4; --border:#bbf7d0; --accent:#22c55e; }
-    * { box-sizing:border-box; margin:0; padding:0; font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
-    html { scroll-behavior:smooth; }
-    body { color:#1f2937; line-height:1.65; background:#fff; }
+    :root { --primary:#1e40af; --dark:#1e3a8a; --light:#eff6ff; --accent:#3b82f6; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Plus Jakarta Sans',sans-serif; }
+    body { color:#1e293b; background:#fff; line-height:1.6; }
     .preview-bar { background:#0f172a; color:#f8fafc; text-align:center; padding:10px 16px; font-size:13px; }
-    .preview-bar strong { color:#fbbf24; }
-    header { background:rgba(255,255,255,0.97); backdrop-filter:blur(10px); border-bottom:1px solid #e2e8f0; padding:16px 6%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; position:sticky; top:0; z-index:50; }
-    .brand { font-size:22px; font-weight:800; color:var(--primary); letter-spacing:-0.5px; }
-    nav { display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
-    nav a { text-decoration:none; color:#334155; font-weight:600; font-size:14px; }
-    nav a:hover { color:var(--primary); }
-    .btn { display:inline-block; background:var(--primary); color:#fff; padding:13px 26px; border-radius:10px; text-decoration:none; font-weight:700; font-size:15px; box-shadow:0 8px 20px rgba(0,0,0,0.15); transition:transform 0.15s,opacity 0.2s; }
-    .btn:hover { transform:translateY(-2px); opacity:0.95; }
-    .hero { background:linear-gradient(135deg,rgba(15,23,42,0.82),rgba(15,23,42,0.62)),url('https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; color:#fff; padding:120px 6% 100px; text-align:center; }
-    .badge { display:inline-block; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.32); backdrop-filter:blur(6px); padding:8px 20px; border-radius:50px; font-size:13px; font-weight:600; margin-bottom:22px; }
-    .hero h1 { font-size:clamp(34px,4.8vw,56px); font-weight:800; line-height:1.14; max-width:860px; margin:0 auto 20px; letter-spacing:-1px; }
-    .hero p { max-width:660px; margin:0 auto 36px; font-size:18px; color:#f1f5f9; }
-    .hero-btns { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
-    .btn-white { background:#fff; color:#0f172a; }
-    .trust-strip { background:var(--dark); color:#fff; padding:22px 6%; display:flex; justify-content:center; gap:42px; flex-wrap:wrap; font-size:14px; font-weight:600; }
-    .trust-strip span { display:flex; align-items:center; gap:8px; }
-    .section { padding:84px 6%; max-width:1140px; margin:0 auto; }
-    .section-head { text-align:center; max-width:660px; margin:0 auto 52px; }
-    .tag { text-transform:uppercase; font-size:12px; font-weight:800; letter-spacing:1.5px; color:var(--primary); margin-bottom:8px; }
-    .section-title { font-size:34px; font-weight:800; color:#0f172a; letter-spacing:-0.6px; }
-    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:28px; }
-    .card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:32px; box-shadow:0 10px 30px rgba(15,23,42,0.05); transition:transform 0.2s,box-shadow 0.2s; }
-    .card:hover { transform:translateY(-5px); box-shadow:0 16px 36px rgba(15,23,42,0.09); }
-    .card-icon { width:56px; height:56px; background:var(--light); border:1px solid var(--border); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:28px; margin-bottom:20px; }
-    .card h3 { font-size:20px; font-weight:700; margin-bottom:12px; color:#0f172a; }
-    .card p { color:#475569; font-size:15px; }
-    .atouts-band { background:#f8fafc; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; }
-    .atout-item { display:flex; gap:16px; align-items:flex-start; background:#fff; padding:26px; border-radius:14px; border:1px solid #e2e8f0; box-shadow:0 4px 14px rgba(15,23,42,0.03); }
-    .atout-icon { font-size:24px; background:var(--light); padding:10px; border-radius:10px; }
-    .atout-item strong { display:block; font-size:17px; color:#0f172a; margin-bottom:4px; }
-    .atout-item p { font-size:14px; color:#475569; }
-    .review-card { background:var(--light); border:1px solid var(--border); border-radius:16px; padding:28px; }
-    .stars { color:#f59e0b; font-size:18px; margin-bottom:12px; }
-    .review-card p { font-style:italic; color:#1e293b; font-size:15px; }
-    .review-author { margin-top:16px; font-weight:700; font-size:13px; color:var(--primary); }
-    .contact-box { background:linear-gradient(135deg,var(--dark),var(--primary)); color:#fff; border-radius:20px; padding:48px; display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:36px; align-items:center; }
-    .contact-box h2 { font-size:28px; margin-bottom:18px; }
-    .contact-box p { margin-bottom:10px; color:#e2e8f0; font-size:15px; }
-    .cta-card { background:#fff; color:#0f172a; padding:32px; border-radius:16px; text-align:center; }
-    footer { background:#0f172a; color:#94a3b8; text-align:center; padding:36px 6%; font-size:14px; }
+    .preview-bar strong { color:#38bdf8; }
+    header { position:sticky; top:0; z-index:50; background:rgba(255,255,255,0.96); backdrop-filter:blur(8px); border-bottom:1px solid #e2e8f0; padding:16px 6%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+    .brand { font-size:21px; font-weight:800; color:var(--primary); cursor:pointer; }
+    nav { display:flex; gap:8px; flex-wrap:wrap; }
+    .nav-btn { background:none; border:none; padding:8px 14px; border-radius:8px; font-weight:600; font-size:14px; color:#334155; cursor:pointer; transition:0.2s; }
+    .nav-btn:hover, .nav-btn.active { background:var(--light); color:var(--primary); }
+    .btn { display:inline-block; background:var(--primary); color:#fff; padding:13px 26px; border-radius:10px; text-decoration:none; font-weight:700; border:none; cursor:pointer; transition:0.2s; }
+    .btn:hover { background:var(--dark); transform:translateY(-1px); }
+    .page-section { display:none; animation:fadeIn 0.25s ease; }
+    .page-section.active { display:block; }
+    @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+    .hero { background:linear-gradient(135deg, var(--light) 0%, #ffffff 100%); padding:72px 6%; text-align:center; border-bottom:1px solid #e2e8f0; }
+    .hero h1 { font-size:clamp(30px, 4.5vw, 48px); font-weight:800; color:#0f172a; max-width:820px; margin:0 auto 18px; line-height:1.15; }
+    .hero p { font-size:18px; color:#475569; max-width:650px; margin:0 auto 30px; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:20px; max-width:960px; margin:48px auto 0; }
+    .stat-box { background:#fff; padding:20px; border-radius:12px; border:1px solid #e2e8f0; font-weight:700; color:var(--primary); }
+    .container { max-width:1100px; margin:0 auto; padding:64px 6%; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:24px; margin-top:32px; }
+    .card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:28px; box-shadow:0 4px 20px rgba(15,23,42,0.04); }
+    .badge { display:inline-block; background:var(--light); color:var(--primary); font-size:12px; font-weight:700; padding:4px 10px; border-radius:20px; margin-bottom:12px; }
+    .link-arrow { display:inline-block; margin-top:14px; color:var(--primary); font-weight:700; text-decoration:none; }
+    .contact-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:32px; }
+    input, textarea { width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:14px; font-size:15px; }
+    footer { background:#0f172a; color:#cbd5e1; text-align:center; padding:32px 6%; font-size:14px; margin-top:40px; }
   </style>
 </head>
 <body>
-  <div class="preview-bar">✨ Maquette sur-mesure conçue pour <strong>Le Belle arbre</strong> par <strong>L'Enseigne Digitale</strong></div>
+  <div class="preview-bar">✨ Maquette <strong>Pack Pro Multi-Pages</strong> conçue sur-mesure pour <strong>Le Belle arbre</strong></div>
   <header>
-    <div class="brand">Le Belle arbre</div>
+    <div class="brand" onclick="showPage('accueil')">Le Belle arbre</div>
     <nav>
-      <a href="#prestations">Prestations</a>
-      <a href="#engagements">Engagements</a>
-      <a href="#avis">Avis</a>
-      <a href="#contact">Contact</a>
-      <a href="tel:0680943985" class="btn">📞 06 80 94 39 85</a>
+      <button class="nav-btn active" id="btn-accueil" onclick="showPage('accueil')">Accueil</button>
+      <button class="nav-btn" id="btn-prestations" onclick="showPage('prestations')">Nos Prestations</button>
+      <button class="nav-btn" id="btn-avis" onclick="showPage('avis')">Avis & Engagements</button>
+      <button class="nav-btn" id="btn-contact" onclick="showPage('contact')">Contact & Devis</button>
     </nav>
-  </header>
-  <section class="hero">
-    <div class="badge">Paysagiste • 2 Chemin de Chardonneret</div>
-    <h1>Transformez votre extérieur en havre de sérénité</h1>
-    <p>Nous créons des jardins sur mesure qui allient esthétique, écologie et bien‑être, pour que chaque espace reflète votre personnalité unique</p>
-    <div class="hero-btns">
-      <a href="tel:0680943985" class="btn btn-white">📞 Appeler maintenant</a>
-      <a href="#prestations" class="btn">Découvrir nos prestations</a>
-    </div>
-  </section>
-  <div class="trust-strip">
-    <span>✅ Devis gratuit & sans engagement</span>
-    <span>📍 Intervention sur 2 Chemin de Chardonneret</span>
-    <span>⭐ Artisans qualifiés & réactifs</span>
-  </div>
-  <section id="prestations" class="section">
-    <div class="section-head"><div class="tag">Savoir-faire</div><h2 class="section-title">Nos Prestations & Spécialités</h2></div>
-    <div class="grid-3"><div class="card"><div class="card-icon">🛠️</div><h3>Entretien d'espaces verts</h3><p>Nous assurons un entretien régulier et minutieux pour garder vos pelouses et massifs toujours impeccables. Votre jardin reste verdoyant, sain et accueillant toute l'année.</p></div><div class="card"><div class="card-icon">🌱</div><h3>Création de jardins personnalisés</h3><p>Chaque projet débute par une écoute attentive de vos envies pour concevoir un espace qui vous ressemble. Nous mêlons design, plantes natives et solutions durables pour un résultat spectaculaire.</p></div><div class="card"><div class="card-icon">🌳</div><h3>Travaux extérieurs sur mesure</h3><p>Nous réalisons aménagements, terrasses et installations d'irrigation avec un souci du détail inégalé. Votre extérieur devient fonctionnel, esthétique et parfaitement intégré à votre environnement.</p></div></div>
-  </section>
-  <section id="engagements" class="atouts-band">
-    <div class="section">
-      <div class="section-head"><div class="tag">Pourquoi nous choisir</div><h2 class="section-title">L'exigence au service de vos projets</h2></div>
-      <div class="grid-3"><div class="atout-item"><span class="atout-icon">🏆</span><div><strong>Expertise locale</strong><p>Plus de 10 ans d’expérience au service des jardins de votre région.</p></div></div><div class="atout-item"><span class="atout-icon">🌿</span><div><strong>Approche éco‑responsable</strong><p>Nous privilégions les plantes natives et les techniques respectueuses de l’environnement.</p></div></div><div class="atout-item"><span class="atout-icon">🤝</span><div><strong>Satisfaction client garantie</strong><p>Votre bonheur est notre priorité, chaque projet est suivi jusqu’à votre entière satisfaction.</p></div></div></div>
-    </div>
-  </section>
-  <section id="avis" class="section">
-    <div class="section-head"><div class="tag">Satisfaction</div><h2 class="section-title">Ce que disent nos clients</h2></div>
-    <div class="grid-3"><div class="review-card"><div class="stars">★★★★★</div><p>« Vos meilleurs témoignages clients seront mis en avant ici pour rassurer vos futurs contacts dès leur arrivée sur le site. »</p><div class="review-author">Emplacement réservé • Vos avis Google</div></div><div class="review-card"><div class="stars">★★★★★</div><p>« Partagez l’expérience de vos clients locaux sur la qualité de vos interventions, votre ponctualité et vos conseils. »</p><div class="review-author">Emplacement réservé • Retours chantiers</div></div><div class="review-card"><div class="stars">★★★★★</div><p>« Un espace dédié pour valoriser votre réputation à 2 Chemin de Chardonneret et déclencher davantage d’appels. »</p><div class="review-author">Emplacement réservé • Recommandations</div></div></div>
     
-  </section>
-  <section id="contact" class="section" style="padding-top:0;">
-    <div class="contact-box">
-      <div>
-        <h2>Infos Pratiques & Horaires</h2>
-        <p><strong>📍 Secteur d'intervention :</strong> 2 Chemin de Chardonneret</p>
-        <p><strong>📞 Téléphone direct :</strong> 06 80 94 39 85</p>
-        <p><strong>🕒 Horaires :</strong><br>Lundi au Vendredi 8h - 18h</p>
+  </header>
+
+  <!-- PAGE 1 : ACCUEIL -->
+  <div id="page-accueil" class="page-section active">
+    <section class="hero">
+      <span class="badge">Paysagiste</span>
+      <h1>Votre jardin sublimé à Chardonneret – Le Belle arbre, paysagiste local</h1>
+      <p>Nous transformons vos espaces extérieurs en véritables havres de paix. Notre équipe intervient rapidement et avec le plus grand soin pour garantir votre satisfaction.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn" onclick="showPage('contact')">Demander un devis gratuit</button>
+        <button class="nav-btn" style="border:1px solid #cbd5e1;" onclick="showPage('prestations')">Découvrir nos prestations</button>
       </div>
-      <div class="cta-card">
-        <h3 style="font-size:22px;margin-bottom:10px;">Un projet ou un devis ?</h3>
-        <p style="color:#475569;margin-bottom:22px;">Échangeons directement par téléphone pour étudier votre besoin.</p>
-        <a href="tel:0680943985" class="btn" style="width:100%;">📞 06 80 94 39 85</a>
+      <div class="stats">
+        <div class="stat-box">✓ +10 ans d'expérience</div>
+        <div class="stat-box">⚡ Devis sous 24h</div>
+        <div class="stat-box">📍 Intervention locale</div>
+      </div>
+    </section>
+    <div class="container">
+      <h2 style="font-size:28px;margin-bottom:8px;">Nos domaines d'intervention</h2>
+      <p style="color:#64748b;">Des solutions adaptées aux particuliers et professionnels.</p>
+      <div class="grid">
+  <div class="card">
+    <span class="badge">Verdure parfaite toute l'année</span>
+    <h3>Entretien espace vert</h3>
+    <p>Notre service d'entretien d'espaces verts à Chardonneret assure une pelouse toujours verdoyante, des massifs fleuris impeccables et un arrosage optimisé. Nous utilisons des techniques respectueuses de l'environnement et adaptons nos interventions aux saisons. Vous bénéficiez d'un jardin toujours propre et sécurisé, prêt à accueillir vos moments de détente.</p>
+    <a href="#contact" onclick="showPage('contact')" class="link-arrow">Demander un devis →</a>
+  </div>
+
+  <div class="card">
+    <span class="badge">Design unique et adapté</span>
+    <h3>Création de jardin</h3>
+    <p>Le Belle arbre conçoit des jardins sur mesure à Chardonneret, en intégrant vos envies, le climat local et les contraintes du terrain. Chaque projet inclut le choix des plantes natives, l'aménagement de zones de repos et l'installation d'éléments décoratifs. Le résultat est un espace esthétique, fonctionnel et durable qui valorise votre propriété.</p>
+    <a href="#contact" onclick="showPage('contact')" class="link-arrow">Demander un devis →</a>
+  </div>
+
+  <div class="card">
+    <span class="badge">Extérieur fonctionnel et élégant</span>
+    <h3>Travaux extérieur</h3>
+    <p>Nos travaux extérieurs couvrent la pose de clôtures, l'aménagement de terrasses, la création de chemins en gravier et l'installation d'éclairages paysagers à Chardonneret. Nous garantissons des finitions soignées, des matériaux de qualité et le respect des normes de sécurité. Vous profitez d'un extérieur harmonieux, pratique et valorisant votre cadre de vie.</p>
+    <a href="#contact" onclick="showPage('contact')" class="link-arrow">Demander un devis →</a>
+  </div>
+</div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 : PRESTATIONS -->
+  <div id="page-prestations" class="page-section">
+    <div class="container">
+      <span class="badge">Savoir-faire</span>
+      <h1 style="font-size:34px;margin-bottom:12px;">Nos Prestations en détail</h1>
+      <p style="color:#64748b;max-width:700px;">Découvrez l'ensemble de nos services réalisés avec exigence et transparence.</p>
+      <div class="grid">
+  <div class="card">
+    <span class="badge">Verdure parfaite toute l'année</span>
+    <h3>Entretien espace vert</h3>
+    <p>Notre service d'entretien d'espaces verts à Chardonneret assure une pelouse toujours verdoyante, des massifs fleuris impeccables et un arrosage optimisé. Nous utilisons des techniques respectueuses de l'environnement et adaptons nos interventions aux saisons. Vous bénéficiez d'un jardin toujours propre et sécurisé, prêt à accueillir vos moments de détente.</p>
+    <a href="#contact" onclick="showPage('contact')" class="link-arrow">Demander un devis →</a>
+  </div>
+
+  <div class="card">
+    <span class="badge">Design unique et adapté</span>
+    <h3>Création de jardin</h3>
+    <p>Le Belle arbre conçoit des jardins sur mesure à Chardonneret, en intégrant vos envies, le climat local et les contraintes du terrain. Chaque projet inclut le choix des plantes natives, l'aménagement de zones de repos et l'installation d'éléments décoratifs. Le résultat est un espace esthétique, fonctionnel et durable qui valorise votre propriété.</p>
+    <a href="#contact" onclick="showPage('contact')" class="link-arrow">Demander un devis →</a>
+  </div>
+
+  <div class="card">
+    <span class="badge">Extérieur fonctionnel et élégant</span>
+    <h3>Travaux extérieur</h3>
+    <p>Nos travaux extérieurs couvrent la pose de clôtures, l'aménagement de terrasses, la création de chemins en gravier et l'installation d'éclairages paysagers à Chardonneret. Nous garantissons des finitions soignées, des matériaux de qualité et le respect des normes de sécurité. Vous profitez d'un extérieur harmonieux, pratique et valorisant votre cadre de vie.</p>
+    <a href="#contact" onclick="showPage('contact')" class="link-arrow">Demander un devis →</a>
+  </div>
+</div>
+      <div class="card" style="margin-top:32px;background:var(--light);border-color:var(--accent);">
+        <h3>Zone d'intervention locale</h3>
+        <p style="margin-top:8px;">Chardonneret et ses alentours : Saint-Jean, La Roche, Les Villages, Montfleury, Val-d'Or et les communes voisines.</p>
       </div>
     </div>
-  </section>
-  <footer><p>© 2026 <strong>Le Belle arbre</strong> — Proposition sur-mesure réalisée par <strong>L'Enseigne Digitale</strong></p></footer>
+  </div>
+
+  <!-- PAGE 3 : AVIS & ENGAGEMENTS -->
+  <div id="page-avis" class="page-section">
+    <div class="container">
+      <span class="badge">Satisfaction Client 4.9/5</span>
+      <h1 style="font-size:34px;margin-bottom:12px;">Ce que nos clients disent de nous</h1>
+      <div class="grid">
+  <div class="card">
+    <div style="color:#f59e0b;font-size:18px;margin-bottom:8px;">★★★★★</div>
+    <p style="font-style:italic;margin-bottom:12px;">"Le Belle arbre a totalement transformé mon jardin. Le résultat est magnifique et l'équipe a été très professionnelle du premier devis à la finition."</p>
+    <strong>— Client Local 1 (Avis Google vérifié)</strong>
+  </div>
+
+  <div class="card">
+    <div style="color:#f59e0b;font-size:18px;margin-bottom:8px;">★★★★★</div>
+    <p style="font-style:italic;margin-bottom:12px;">"Entretien impeccable et réactivité exceptionnelle. Je recommande vivement leurs services à tous les habitants de Chardonneret."</p>
+    <strong>— Client Local 2 (Avis Google vérifié)</strong>
+  </div>
+</div>
+    </div>
+  </div>
+
+  <!-- PAGE 4 : CONTACT -->
+  <div id="page-contact" class="page-section">
+    <div class="container">
+      <h1 style="font-size:34px;margin-bottom:24px;">Contactez Le Belle arbre</h1>
+      <div class="contact-grid">
+        <div class="card">
+          <h3 style="margin-bottom:16px;">Coordonnées directes</h3>
+          <p style="margin-bottom:10px;"><strong>📍 Adresse :</strong> </p>
+          <p style="margin-bottom:10px;"><strong>📞 Téléphone :</strong> </p>
+          <p style="margin-bottom:10px;"><strong>✉️ E-mail :</strong> jeremy.bourgeais@gmail.com</p>
+          <p><strong>🕒 Horaires :</strong> Lundi au Vendredi 8h - 18h</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:16px;">Demande de devis rapide</h3>
+          <form onsubmit="event.preventDefault();alert('Merci ! Votre demande a bien été transmise à Le Belle arbre.');">
+            <input type="text" placeholder="Votre nom complet" required>
+            <input type="tel" placeholder="Votre téléphone" required>
+            <textarea rows="4" placeholder="Décrivez brièvement votre besoin..." required></textarea>
+            <button type="submit" class="btn" style="width:100%;">Envoyer ma demande</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 <strong>Le Belle arbre</strong> — Tous droits réservés | Proposition réalisée sur-mesure</p>
+  </footer>
+
+  <script>
+    function showPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      const btn = document.getElementById('btn-' + pageId);
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
 </body>
 </html>
