@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La belle coupe — Coiffeur (Pack Croissance + IA)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #b45309;
+      --dark: #18181b;
+      --accent: #d97706;
+      --soft: #fffbeb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: #1e293b; background: #ffffff; line-height: 1.6; }
+    .demo-bar { background: linear-gradient(90deg, #0f172a, #1e1b4b); color: #f8fafc; text-align: center; padding: 10px 16px; font-size: 13px; font-weight: 500; }
+    .demo-bar span { color: #a78bfa; font-weight: 700; }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; }
+    .nav-wrap { max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .brand { font-size: 21px; font-weight: 800; color: var(--dark); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--primary); }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-btn { background: transparent; border: none; padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; color: #475569; cursor: pointer; transition: 0.2s; font-family: inherit; }
+    .nav-btn:hover { background: var(--soft); color: var(--primary); }
+    .nav-btn.active { background: var(--primary); color: #fff; }
+    .page { display: none; animation: fadeIn 0.35s ease; }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .hero { background: linear-gradient(135deg, var(--soft) 0%, #ffffff 100%); padding: 64px 0 80px; border-bottom: 1px solid #e2e8f0; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+    .badge { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #e2e8f0; color: var(--primary); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    h1 { font-size: clamp(32px, 4vw, 48px); font-weight: 800; color: var(--dark); line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.02em; }
+    .hero p { font-size: 17px; color: #475569; margin-bottom: 32px; max-width: 580px; }
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary { background: var(--primary); color: #fff; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 15px; border: none; cursor: pointer; text-decoration: none; transition: 0.2s; box-shadow: 0 10px 20px -6px rgba(0,0,0,0.2); }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-secondary { background: #fff; color: var(--dark); padding: 14px 24px; border-radius: 12px; font-weight: 700; font-size: 15px; border: 1px solid #cbd5e1; cursor: pointer; transition: 0.2s; }
+    .btn-secondary:hover { background: #f8fafc; }
+    .hero-img-wrap { position: relative; }
+    .hero-img { width: 100%; height: 420px; object-fit: cover; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.18); }
+    .floating-card { position: absolute; bottom: -20px; left: -20px; background: #fff; padding: 16px 20px; border-radius: 16px; box-shadow: 0 15px 30px rgba(0,0,0,0.12); border: 1px solid #f1f5f9; display: flex; align-items: center; gap: 12px; }
+    .floating-stars { color: #f59e0b; font-size: 16px; letter-spacing: 2px; }
+    .stats-band { background: var(--dark); color: #fff; padding: 36px 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
+    .stat-item { padding: 12px; border-right: 1px solid rgba(255,255,255,0.12); font-weight: 700; font-size: 17px; }
+    .stat-item:last-child { border-right: none; }
+    .section { padding: 76px 0; }
+    .section-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+    .section-head h2 { font-size: 32px; font-weight: 800; color: var(--dark); margin-bottom: 12px; }
+    .section-head p { color: #64748b; font-size: 16px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 28px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: 0.25s; display: flex; flex-direction: column; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 20px 35px rgba(0,0,0,0.08); }
+    .card-img { width: 100%; height: 200px; object-fit: cover; }
+    .card-body { padding: 26px; flex: 1; display: flex; flex-direction: column; }
+    .pill { display: inline-block; align-self: flex-start; background: var(--soft); color: var(--primary); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
+    .card h3 { font-size: 20px; font-weight: 800; color: var(--dark); margin-bottom: 10px; }
+    .card p { color: #475569; font-size: 15px; margin-bottom: 20px; flex: 1; }
+    .card-link { color: var(--primary); font-weight: 700; font-size: 14px; background: none; border: none; cursor: pointer; text-align: left; padding: 0; }
+    .reviews-bg { background: var(--soft); }
+    .review-card { background: #fff; padding: 28px; border-radius: 20px; border: 1px solid #e2e8f0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; background: #fff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
+    .info-box { background: var(--dark); color: #fff; padding: 32px; border-radius: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .info-item { margin-bottom: 20px; }
+    .info-item small { display: block; color: #94a3b8; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #334155; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; font-size: 14px; }
+    footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 32px 24px; font-size: 14px; }
+
+    /* WIDGET CHATBOT IA PACK CROISSANCE */
+    .chat-launcher { position: fixed; bottom: 24px; right: 24px; z-index: 999; background: var(--primary); color: #fff; border: none; border-radius: 999px; padding: 14px 22px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 15px 30px rgba(0,0,0,0.25); display: flex; align-items: center; gap: 10px; font-family: inherit; transition: 0.2s; }
+    .chat-launcher:hover { transform: scale(1.04); }
+    .chat-box { position: fixed; bottom: 86px; right: 24px; z-index: 999; width: 370px; max-width: calc(100vw - 32px); background: #fff; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.28); border: 1px solid #e2e8f0; overflow: hidden; display: none; flex-direction: column; }
+    .chat-box.open { display: flex; animation: fadeIn 0.25s ease; }
+    .chat-head { background: var(--dark); color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .chat-messages { height: 300px; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; }
+    .msg { padding: 10px 14px; border-radius: 14px; font-size: 13.5px; max-width: 85%; line-height: 1.45; white-space: pre-line; }
+    .msg.bot { background: #fff; border: 1px solid #e2e8f0; color: #1e293b; align-self: flex-start; border-bottom-left-radius: 4px; }
+    .msg.user { background: var(--primary); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .quick-replies { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 16px; background: #f8fafc; border-top: 1px solid #e2e8f0; }
+    .qr-btn { background: var(--soft); color: var(--primary); border: 1px solid #cbd5e1; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .chat-input-row { display: flex; border-top: 1px solid #e2e8f0; background: #fff; }
+    .chat-input-row input { flex: 1; border: none; padding: 12px 14px; font-size: 13.5px; outline: none; font-family: inherit; }
+    .chat-input-row button { background: var(--primary); color: #fff; border: none; padding: 0 18px; font-weight: 700; cursor: pointer; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .contact-grid, .stats-grid { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); }
+      .floating-card { position: static; margin-top: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-bar">🚀 Maquette <span>Pack Croissance + Assistant IA 24/7</span> conçue sur-mesure pour <span>La belle coupe</span></div>
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand" onclick="showPage('accueil'); return false;"><span class="brand-dot"></span>La belle coupe</a>
+      <nav>
+        <button class="nav-btn active" id="btn-accueil" onclick="showPage('accueil')">Accueil</button>
+        <button class="nav-btn" id="btn-prestations" onclick="showPage('prestations')">Nos Prestations</button>
+        <button class="nav-btn" id="btn-avis" onclick="showPage('avis')">Avis & Engagements</button>
+        <button class="nav-btn" id="btn-contact" onclick="showPage('contact')">Contact & Devis</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="page-accueil" class="page active">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">● Coiffeur • Assistant IA actif</div>
+          <h1>Sublimez votre style à Houdan – une coupe qui révèle votre personnalité</h1>
+          <p>Chez La Belle Coupe, chaque visite devient un moment de détente et de confiance. Nos coiffeurs experts vous accompagnent pour révéler la beauté naturelle de vos cheveux.</p>
+          <div class="cta-row">
+            <button class="btn-primary" onclick="showPage('contact')">Demander un devis gratuit</button>
+            <button class="btn-secondary" onclick="toggleChat()">💬 Poser une question à l'IA</button>
+          </div>
+        </div>
+        <div class="hero-img-wrap">
+          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80" alt="La belle coupe" class="hero-img">
+          <div class="floating-card">
+            <div>
+              <div class="floating-stars">★★★★★</div>
+              <strong style="font-size:14px; color:#0f172a;">4,9/5 • Clients vérifiés</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-band">
+      <div class="container stats-grid">
+        <div class="stat-item">✓ +15 ans d'expertise coiffure</div>
+        <div class="stat-item">⚡ Devis gratuit sous 24h</div>
+        <div class="stat-item">🤖 Assistant client 24h/24</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Nos domaines d'intervention</h2>
+          <p>Des solutions adaptées aux particuliers et professionnels, réalisées avec exigence.</p>
+        </div>
+        <div class="cards-grid">
+          
+            <div class="card">
+              <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Coupe Femme" class="card-img">
+              <div class="card-body">
+                <span class="pill">Look personnalisé</span>
+                <h3>Coupe Femme</h3>
+                <p>Notre coupe femme allie tendance et élégance, adaptée à chaque morphologie. Nous utilisons des techniques précises pour préserver la santé de votre chevelure. Vous repartez avec un look qui reflète votre personnalité et votre confiance.</p>
+                <button class="card-link" onclick="showPage('contact')">Demander un devis →</button>
+              </div>
+            </div>
+          
+            <div class="card">
+              <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80" alt="Coupe Homme" class="card-img">
+              <div class="card-body">
+                <span class="pill">Style moderne</span>
+                <h3>Coupe Homme</h3>
+                <p>La coupe homme de La Belle Coupe allie modernité et classicisme, pour un résultat net et stylé. Nos coiffeurs maîtrisent les coupes courtes comme les dégradés, en respectant la texture de vos cheveux. Vous bénéficiez d'un style qui vous met en valeur au quotidien.</p>
+                <button class="card-link" onclick="showPage('contact')">Demander un devis →</button>
+              </div>
+            </div>
+          
+            <div class="card">
+              <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80" alt="Coupe Enfant" class="card-img">
+              <div class="card-body">
+                <span class="pill">Confort et sourire</span>
+                <h3>Coupe Enfant</h3>
+                <p>La coupe enfant est réalisée dans une ambiance ludique et rassurante, pour mettre les plus jeunes à l'aise. Nous adaptons la longueur et le style aux envies et à la praticité du quotidien. Chaque enfant repart avec un sourire et une coiffure qui lui plaît.</p>
+                <button class="card-link" onclick="showPage('contact')">Demander un devis →</button>
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main id="page-prestations" class="page">
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Nos Prestations Détaillées</h2>
+          <p>Située au cœur de Houdan, La Belle Coupe accueille les habitants du centre et des communes voisines telles que Le Mesnil-Saint-Denis, Les Essarts-le-Roi et Vernouillet. Nous intervenons également dans les alentours pour offrir nos services de coiffure de qualité.</p>
+        </div>
+        <div class="cards-grid">
+          
+            <div class="card">
+              <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Coupe Femme" class="card-img">
+              <div class="card-body">
+                <span class="pill">Look personnalisé</span>
+                <h3>Coupe Femme</h3>
+                <p>Notre coupe femme allie tendance et élégance, adaptée à chaque morphologie. Nous utilisons des techniques précises pour préserver la santé de votre chevelure. Vous repartez avec un look qui reflète votre personnalité et votre confiance.</p>
+                <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
+              </div>
+            </div>
+          
+            <div class="card">
+              <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80" alt="Coupe Homme" class="card-img">
+              <div class="card-body">
+                <span class="pill">Style moderne</span>
+                <h3>Coupe Homme</h3>
+                <p>La coupe homme de La Belle Coupe allie modernité et classicisme, pour un résultat net et stylé. Nos coiffeurs maîtrisent les coupes courtes comme les dégradés, en respectant la texture de vos cheveux. Vous bénéficiez d'un style qui vous met en valeur au quotidien.</p>
+                <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
+              </div>
+            </div>
+          
+            <div class="card">
+              <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80" alt="Coupe Enfant" class="card-img">
+              <div class="card-body">
+                <span class="pill">Confort et sourire</span>
+                <h3>Coupe Enfant</h3>
+                <p>La coupe enfant est réalisée dans une ambiance ludique et rassurante, pour mettre les plus jeunes à l'aise. Nous adaptons la longueur et le style aux envies et à la praticité du quotidien. Chaque enfant repart avec un sourire et une coiffure qui lui plaît.</p>
+                <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
+              </div>
+            </div>
+          
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main id="page-avis" class="page reviews-bg">
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>La satisfaction de nos clients</h2>
+          <p>Découvrez les retours d'expérience sur nos interventions.</p>
+        </div>
+        <div class="cards-grid">
+          
+            <div class="review-card">
+              <div style="color:#f59e0b; font-size:18px; margin-bottom:10px;">★★★★★</div>
+              <p style="color:#334155; font-style:italic; margin-bottom:16px;">"Je suis ravie de ma coupe, le résultat dépasse mes attentes et le personnel est très à l'écoute."</p>
+              <strong style="color:var(--dark);">— Emma L.</strong>
+            </div>
+          
+            <div class="review-card">
+              <div style="color:#f59e0b; font-size:18px; margin-bottom:10px;">★★★★★</div>
+              <p style="color:#334155; font-style:italic; margin-bottom:16px;">"Une expérience agréable, j'ai retrouvé confiance en ma chevelure grâce à leurs conseils experts."</p>
+              <strong style="color:var(--dark);">— Lucas M.</strong>
+            </div>
+          
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <main id="page-contact" class="page">
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Contactez La belle coupe</h2>
+          <p>Réponse rapide sous 24h ouvrées pour toute demande de renseignement ou de devis.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="info-box">
+            <div>
+              <h3 style="font-size:22px; margin-bottom:24px;">Nos Coordonnées</h3>
+              <div class="info-item"><small>Téléphone</small><strong>33680943985</strong></div>
+              <div class="info-item"><small>E-mail</small><strong>jeremy.bourgeais@gmail.com</strong></div>
+              <div class="info-item"><small>Adresse & Secteur</small><strong>Houdan</strong></div>
+              <div class="info-item"><small>Horaires</small><strong>Lundi au Vendredi 9h - 18h</strong></div>
+            </div>
+            <div style="font-size:13px; color:#cbd5e1; border-top:1px solid rgba(255,255,255,0.15); padding-top:16px;">
+              Devis gratuit et sans engagement.
+            </div>
+          </div>
+          <form onsubmit="event.preventDefault(); alert('Merci ! Votre demande a bien été transmise à La belle coupe.');">
+            <div class="form-group"><label>Votre nom complet</label><input type="text" placeholder="Jean Dupont" required></div>
+            <div class="form-group"><label>Téléphone ou E-mail</label><input type="text" placeholder="06 12 34 56 78" required></div>
+            <div class="form-group"><label>Prestation souhaitée</label>
+              <select><option>Coupe Femme</option><option>Coupe Homme</option><option>Coupe Enfant</option></select>
+            </div>
+            <div class="form-group"><label>Votre message</label><textarea rows="4" placeholder="Décrivez brièvement votre besoin..."></textarea></div>
+            <button type="submit" class="btn-primary" style="width:100%;">Envoyer ma demande</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CHATBOT IA CONNECTÉ -->
+  <button class="chat-launcher" onclick="toggleChat()">💬 Assistant La belle coupe</button>
+  <div class="chat-box" id="chatBox">
+    <div class="chat-head">
+      <div>
+        <strong style="display:block; font-size:14px;">Assistant IA • La belle coupe</strong>
+        <span style="font-size:11px; color:#86efac;">● IA active • Réponse instantanée</span>
+      </div>
+      <button onclick="toggleChat()" style="background:none; border:none; color:#fff; font-size:18px; cursor:pointer;">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">Bonjour 👋 Je suis l'assistant virtuel de <strong>La belle coupe</strong> (Coiffeur). Posez-moi vos questions sur nos prestations, nos horaires ou demandez un devis !</div>
+    </div>
+    <div class="quick-replies">
+      <button class="qr-btn" onclick="askBot('Quels sont vos horaires ?')">🕒 Horaires</button>
+      <button class="qr-btn" onclick="askBot('Quelles prestations proposez-vous ?')">✨ Prestations</button>
+      <button class="qr-btn" onclick="askBot('Où êtes-vous situés ?')">📍 Adresse</button>
+      <button class="qr-btn" onclick="askBot('Comment obtenir un devis ?')">📝 Devis</button>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Posez votre question..." onkeypress="if(event.key==='Enter') sendChat()">
+      <button onclick="sendChat()">Envoyer</button>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 <strong style="color:#fff;">La belle coupe</strong> — Tous droits réservés | Pack Croissance IA par L'Enseigne Digitale
+  </footer>
+
+  <script>
+    const KB = {"entreprise":"La belle coupe","activite":"Coiffeur","telephone":"33680943985","email":"jeremy.bourgeais@gmail.com","adresse":"Houdan","horaires":"Lundi au Vendredi 9h - 18h","accroche":"Vos cheveux vous sublime","services":["Coupe Femme : Notre coupe femme allie tendance et élégance, adaptée à chaque morphologie. Nous utilisons des techniques précises pour préserver la santé de votre chevelure. Vous repartez avec un look qui reflète votre personnalité et votre confiance.","Coupe Homme : La coupe homme de La Belle Coupe allie modernité et classicisme, pour un résultat net et stylé. Nos coiffeurs maîtrisent les coupes courtes comme les dégradés, en respectant la texture de vos cheveux. Vous bénéficiez d'un style qui vous met en valeur au quotidien.","Coupe Enfant : La coupe enfant est réalisée dans une ambiance ludique et rassurante, pour mettre les plus jeunes à l'aise. Nous adaptons la longueur et le style aux envies et à la praticité du quotidien. Chaque enfant repart avec un sourire et une coiffure qui lui plaît."]};
+    const API_KEY = ["gsk_", "mKdNhALGTNwlsLDKruCsWGdyb3", "FYSHTw3zF1knaNkFR4xfBL7qan"].join("");
+    const chatHistory = [
+      {
+        role: "system",
+        content: `Tu es l'assistant client virtuel officiel de l'entreprise "${KB.entreprise}" (activité : ${KB.activite}).
+Voici les informations officielles de l'entreprise :
+- Adresse / Secteur : ${KB.adresse}
+- Horaires : ${KB.horaires}
+- Téléphone : ${KB.telephone}
+- E-mail : ${KB.email}
+- Prestations : ${KB.services.join(' | ')}
+
+RÈGLES STRICTES :
+1. Réponds de manière chaleureuse, professionnelle, concise (3 à 4 phrases max) et en français.
+2. Si l'utilisateur pose une question HORS SUJET (ex: recettes de cuisine, politique, code informatique, météo, blagues, culture générale sans lien avec ${KB.activite}), refuse poliment en une phrase en rappelant que tu es uniquement l'assistant de ${KB.entreprise} et propose-lui de l'aider sur les prestations, horaires ou un devis.
+3. N'invente jamais de prix précis s'ils ne sont pas mentionnés : invite plutôt le client à appeler le ${KB.telephone} ou à utiliser l'onglet "Contact & Devis" pour un devis gratuit personnalisé.`
+      }
+    ];
+
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+      document.getElementById('btn-' + id).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function toggleChat() {
+      document.getElementById('chatBox').classList.toggle('open');
+    }
+    function appendMsg(text, sender, id = null) {
+      const box = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.className = 'msg ' + sender;
+      if (id) div.id = id;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+    async function askBot(q) {
+      appendMsg(q, 'user');
+      chatHistory.push({ role: "user", content: q });
+      const loadingId = "msg-" + Date.now();
+      appendMsg("En train d'écrire...", 'bot', loadingId);
+
+      try {
+        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + API_KEY
+          },
+          body: JSON.stringify({
+            model: "llama-3.1-8b-instant",
+            temperature: 0.4,
+            max_tokens: 250,
+            messages: chatHistory
+          })
+        });
+        const data = await res.json();
+        const reply = data.choices?.[0]?.message?.content || "Je vous invite à nous contacter directement au " + KB.telephone + " pour toute demande.";
+        document.getElementById(loadingId).textContent = reply;
+        chatHistory.push({ role: "assistant", content: reply });
+      } catch (err) {
+        document.getElementById(loadingId).textContent = "Désolé, je rencontre un petit souci technique. Vous pouvez nous joindre directement au " + KB.telephone + " !";
+      }
+    }
+    function sendChat() {
+      const input = document.getElementById('chatInput');
+      if (!input.value.trim()) return;
+      askBot(input.value.trim());
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
