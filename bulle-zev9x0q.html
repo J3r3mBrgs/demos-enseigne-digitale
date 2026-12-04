@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bulle — Nettoyage animal chat chien (Pack Croissance + IA)</title>
+  <title>Bulle — Nettoyage animal chat chien</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -15,8 +15,8 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: 'Plus Jakarta Sans', sans-serif; color: #1e293b; background: #ffffff; line-height: 1.6; }
-    .demo-bar { background: linear-gradient(90deg, #0f172a, #1e1b4b); color: #f8fafc; text-align: center; padding: 10px 16px; font-size: 13px; font-weight: 500; }
-    .demo-bar span { color: #a78bfa; font-weight: 700; }
+    .demo-bar { background: #0f172a; color: #f8fafc; text-align: center; padding: 10px 16px; font-size: 13px; font-weight: 500; }
+    .demo-bar span { color: #38bdf8; font-weight: 700; }
     header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; }
     .nav-wrap { max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     .brand { font-size: 21px; font-weight: 800; color: var(--dark); text-decoration: none; display: flex; align-items: center; gap: 10px; }
@@ -42,7 +42,6 @@
     .hero-img-wrap { position: relative; }
     .hero-img { width: 100%; height: 420px; object-fit: cover; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.18); }
     .floating-card { position: absolute; bottom: -20px; left: -20px; background: #fff; padding: 16px 20px; border-radius: 16px; box-shadow: 0 15px 30px rgba(0,0,0,0.12); border: 1px solid #f1f5f9; display: flex; align-items: center; gap: 12px; }
-    .floating-stars { color: #f59e0b; font-size: 16px; letter-spacing: 2px; }
     .stats-band { background: var(--dark); color: #fff; padding: 36px 0; }
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
     .stat-item { padding: 12px; border-right: 1px solid rgba(255,255,255,0.12); font-weight: 700; font-size: 17px; }
@@ -61,7 +60,10 @@
     .card p { color: #475569; font-size: 15px; margin-bottom: 20px; flex: 1; }
     .card-link { color: var(--primary); font-weight: 700; font-size: 14px; background: none; border: none; cursor: pointer; text-align: left; padding: 0; }
     .reviews-bg { background: var(--soft); }
-    .review-card { background: #fff; padding: 28px; border-radius: 20px; border: 1px solid #e2e8f0; }
+    .engagement-card { background: #fff; padding: 30px; border-radius: 20px; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+    .engagement-icon { width: 48px; height: 48px; border-radius: 14px; background: var(--soft); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; }
+    .google-placeholder { margin-top: 48px; background: #fff; border: 2px dashed #cbd5e1; border-radius: 22px; padding: 36px 28px; text-align: center; max-width: 820px; margin-left: auto; margin-right: auto; }
+    .google-badge { display: inline-flex; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 14px; }
     .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; background: #fff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
     .info-box { background: var(--dark); color: #fff; padding: 32px; border-radius: 18px; display: flex; flex-direction: column; justify-content: space-between; }
     .info-item { margin-bottom: 20px; }
@@ -70,23 +72,6 @@
     .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #334155; }
     .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; font-size: 14px; }
     footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 32px 24px; font-size: 14px; }
-
-    /* WIDGET CHATBOT IA PACK CROISSANCE */
-    .chat-launcher { position: fixed; bottom: 24px; right: 24px; z-index: 999; background: var(--primary); color: #fff; border: none; border-radius: 999px; padding: 14px 22px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 15px 30px rgba(0,0,0,0.25); display: flex; align-items: center; gap: 10px; font-family: inherit; transition: 0.2s; }
-    .chat-launcher:hover { transform: scale(1.04); }
-    .chat-box { position: fixed; bottom: 86px; right: 24px; z-index: 999; width: 370px; max-width: calc(100vw - 32px); background: #fff; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.28); border: 1px solid #e2e8f0; overflow: hidden; display: none; flex-direction: column; }
-    .chat-box.open { display: flex; animation: fadeIn 0.25s ease; }
-    .chat-head { background: var(--dark); color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .chat-messages { height: 300px; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; }
-    .msg { padding: 10px 14px; border-radius: 14px; font-size: 13.5px; max-width: 85%; line-height: 1.45; white-space: pre-line; }
-    .msg.bot { background: #fff; border: 1px solid #e2e8f0; color: #1e293b; align-self: flex-start; border-bottom-left-radius: 4px; }
-    .msg.user { background: var(--primary); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-    .quick-replies { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 16px; background: #f8fafc; border-top: 1px solid #e2e8f0; }
-    .qr-btn { background: var(--soft); color: var(--primary); border: 1px solid #cbd5e1; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
-    .chat-input-row { display: flex; border-top: 1px solid #e2e8f0; background: #fff; }
-    .chat-input-row input { flex: 1; border: none; padding: 12px 14px; font-size: 13.5px; outline: none; font-family: inherit; }
-    .chat-input-row button { background: var(--primary); color: #fff; border: none; padding: 0 18px; font-weight: 700; cursor: pointer; }
-
     @media (max-width: 860px) {
       .hero-grid, .contact-grid, .stats-grid { grid-template-columns: 1fr; }
       .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); }
@@ -95,7 +80,7 @@
   </style>
 </head>
 <body>
-  <div class="demo-bar">🚀 Maquette <span>Pack Croissance + Assistant IA 24/7</span> conçue sur-mesure pour <span>Bulle</span></div>
+  <div class="demo-bar">✨ Maquette <span>Pack Pro Multi-Pages</span> conçue sur-mesure pour <span>Bulle</span></div>
   <header>
     <div class="nav-wrap">
       <a href="#" class="brand" onclick="showPage('accueil'); return false;"><span class="brand-dot"></span>Bulle</a>
@@ -112,20 +97,20 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="badge">● Nettoyage animal chat chien • Assistant IA actif</div>
-          <h1>Un pelage éclatant et un bien‑être assuré à Ville</h1>
-          <p>Chez Bulle, nous prenons soin de vos compagnons à quatre pattes avec douceur et professionnalisme. Chaque séance de toilettage devient un moment de détente pour votre animal.</p>
+          <div class="badge">● Nettoyage animal chat chien</div>
+          <h1>Bulle, le bien‑être de votre compagnon à Chardonneret</h1>
+          <p>Nous prenons soin de vos chiens et chats avec douceur et professionnalisme. Votre animal repartira détendu, propre et plein d’énergie.</p>
           <div class="cta-row">
             <button class="btn-primary" onclick="showPage('contact')">Demander un devis gratuit</button>
-            <button class="btn-secondary" onclick="toggleChat()">💬 Poser une question à l'IA</button>
+            <button class="btn-secondary" onclick="showPage('prestations')">Découvrir nos prestations</button>
           </div>
         </div>
         <div class="hero-img-wrap">
           <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1000&q=80" alt="Bulle" class="hero-img">
           <div class="floating-card">
             <div>
-              <div class="floating-stars">★★★★★</div>
-              <strong style="font-size:14px; color:#0f172a;">4,9/5 • Clients vérifiés</strong>
+              <strong style="display:block; font-size:14px; color:#0f172a;">✓ Devis gratuit & sans engagement</strong>
+              <span style="font-size:12.5px; color:#64748b;">Intervention locale • Bulle</span>
             </div>
           </div>
         </div>
@@ -134,9 +119,9 @@
 
     <section class="stats-band">
       <div class="container stats-grid">
-        <div class="stat-item">✓ +10 ans d'expérience</div>
+        <div class="stat-item">✓ +8 ans d'expérience en toilettage</div>
         <div class="stat-item">⚡ Devis gratuit sous 24 h</div>
-        <div class="stat-item">🤖 Assistant client 24h/24</div>
+        <div class="stat-item">📍 Satisfaction garantie</div>
       </div>
     </section>
 
@@ -151,9 +136,9 @@
             <div class="card">
               <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80" alt="Toilettage complet" class="card-img">
               <div class="card-body">
-                <span class="pill">Pelage sain et brillant</span>
+                <span class="pill">Confort et esthétique optimale</span>
                 <h3>Toilettage complet</h3>
-                <p>Nous offrons un toilettage complet qui comprend coupe, brossage et finition soignée. Nos gestes précis respectent la sensibilité de chaque animal. Le résultat : un pelage sain, brillant et un compagnon heureux.</p>
+                <p>Un soin complet qui comprend coupe, bain, séchage et finition. Nous utilisons des produits hypoallergéniques adaptés à chaque type de pelage. Votre animal ressortira propre, parfumé et parfaitement coiffé.</p>
                 <button class="card-link" onclick="showPage('contact')">Demander un devis →</button>
               </div>
             </div>
@@ -161,19 +146,19 @@
             <div class="card">
               <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80" alt="Bain & Séchage" class="card-img">
               <div class="card-body">
-                <span class="pill">Hygiène optimale sans irritation</span>
+                <span class="pill">Hygiène irréprochable</span>
                 <h3>Bain & Séchage</h3>
-                <p>Un bain doux avec des produits hypoallergéniques élimine les impuretés sans irriter la peau. Le séchage est réalisé à température maîtrisée pour éviter tout stress. Votre animal ressort frais, propre et détendu.</p>
+                <p>Un lavage en profondeur avec des shampoings respectueux de la peau. Le séchage est réalisé à température maîtrisée pour éviter le stress. Le résultat : une fourrure douce, brillante et sans odeur désagréable.</p>
                 <button class="card-link" onclick="showPage('contact')">Demander un devis →</button>
               </div>
             </div>
           
             <div class="card">
-              <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=800&q=80" alt="Soins spécifiques" class="card-img">
+              <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=800&q=80" alt="Soins du pelage" class="card-img">
               <div class="card-body">
-                <span class="pill">Bien‑être global</span>
-                <h3>Soins spécifiques</h3>
-                <p>Nous proposons des soins adaptés : coupe d'ongles, nettoyage des oreilles et traitements anti-puces. Chaque geste est réalisé avec attention pour le confort de votre animal. Vous bénéficiez d’un suivi complet pour sa santé cutanée.</p>
+                <span class="pill">Pelage sain et protégé</span>
+                <h3>Soins du pelage</h3>
+                <p>Nous proposons démêlage, brossage et traitements spécifiques anti-puces et anti-puces. Chaque geste est réalisé avec patience pour ne pas agresser l’animal. Le pelage reste sain, souple et résistant aux nœuds.</p>
                 <button class="card-link" onclick="showPage('contact')">Demander un devis →</button>
               </div>
             </div>
@@ -188,16 +173,16 @@
       <div class="container">
         <div class="section-head">
           <h2>Nos Prestations Détaillées</h2>
-          <p>Située au 2 Chemin de Chardonneret, notre équipe intervient dans Ville et les communes environnantes (Saint‑Pierre, La Rivière, Mont‑Clair). Nous nous déplaçons rapidement pour offrir à vos animaux un service de proximité de haute qualité.</p>
+          <p>Situé au 2 Chemin de Chardonneret, Bulle intervient dans les environs immédiats ainsi que dans les communes voisines telles que Saint‑Pierre, La Rivière et Mont‑Blanc. Nous sommes fiers d’apporter notre expertise de toilettage aux familles locales, en garantissant proximité, réactivité et un service de qualité.</p>
         </div>
         <div class="cards-grid">
           
             <div class="card">
               <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80" alt="Toilettage complet" class="card-img">
               <div class="card-body">
-                <span class="pill">Pelage sain et brillant</span>
+                <span class="pill">Confort et esthétique optimale</span>
                 <h3>Toilettage complet</h3>
-                <p>Nous offrons un toilettage complet qui comprend coupe, brossage et finition soignée. Nos gestes précis respectent la sensibilité de chaque animal. Le résultat : un pelage sain, brillant et un compagnon heureux.</p>
+                <p>Un soin complet qui comprend coupe, bain, séchage et finition. Nous utilisons des produits hypoallergéniques adaptés à chaque type de pelage. Votre animal ressortira propre, parfumé et parfaitement coiffé.</p>
                 <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
               </div>
             </div>
@@ -205,19 +190,19 @@
             <div class="card">
               <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80" alt="Bain & Séchage" class="card-img">
               <div class="card-body">
-                <span class="pill">Hygiène optimale sans irritation</span>
+                <span class="pill">Hygiène irréprochable</span>
                 <h3>Bain & Séchage</h3>
-                <p>Un bain doux avec des produits hypoallergéniques élimine les impuretés sans irriter la peau. Le séchage est réalisé à température maîtrisée pour éviter tout stress. Votre animal ressort frais, propre et détendu.</p>
+                <p>Un lavage en profondeur avec des shampoings respectueux de la peau. Le séchage est réalisé à température maîtrisée pour éviter le stress. Le résultat : une fourrure douce, brillante et sans odeur désagréable.</p>
                 <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
               </div>
             </div>
           
             <div class="card">
-              <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=800&q=80" alt="Soins spécifiques" class="card-img">
+              <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=800&q=80" alt="Soins du pelage" class="card-img">
               <div class="card-body">
-                <span class="pill">Bien‑être global</span>
-                <h3>Soins spécifiques</h3>
-                <p>Nous proposons des soins adaptés : coupe d'ongles, nettoyage des oreilles et traitements anti-puces. Chaque geste est réalisé avec attention pour le confort de votre animal. Vous bénéficiez d’un suivi complet pour sa santé cutanée.</p>
+                <span class="pill">Pelage sain et protégé</span>
+                <h3>Soins du pelage</h3>
+                <p>Nous proposons démêlage, brossage et traitements spécifiques anti-puces et anti-puces. Chaque geste est réalisé avec patience pour ne pas agresser l’animal. Le pelage reste sain, souple et résistant aux nœuds.</p>
                 <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
               </div>
             </div>
@@ -231,23 +216,38 @@
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <h2>La satisfaction de nos clients</h2>
-          <p>Découvrez les retours d'expérience sur nos interventions.</p>
+          <h2>Nos Engagements Qualité</h2>
+          <p>Les valeurs qui guident chacune de nos interventions au service de votre satisfaction.</p>
         </div>
         <div class="cards-grid">
           
-            <div class="review-card">
-              <div style="color:#f59e0b; font-size:18px; margin-bottom:10px;">★★★★★</div>
-              <p style="color:#334155; font-style:italic; margin-bottom:16px;">"Bulle a transformé le quotidien de mon Labrador. Son pelage n’a jamais été aussi doux et il adore les séances de toilettage."</p>
-              <strong style="color:var(--dark);">— Emma L.</strong>
+            <div class="engagement-card">
+              <div class="engagement-icon">📋</div>
+              <h3 style="font-size:20px; font-weight:800; color:var(--dark); margin-bottom:10px;">Transparence & Devis détaillé</h3>
+              <p style="color:#475569; font-size:15px;">Avant chaque prestation, Bulle établit une proposition claire et détaillée, sans frais cachés ni mauvaise surprise. Vous savez exactement ce qui est prévu et à quel tarif.</p>
             </div>
           
-            <div class="review-card">
-              <div style="color:#f59e0b; font-size:18px; margin-bottom:10px;">★★★★★</div>
-              <p style="color:#334155; font-style:italic; margin-bottom:16px;">"Je recommande vivement Bulle ! Mon chat sort toujours détendu et parfaitement propre, c’est un vrai soulagement."</p>
-              <strong style="color:var(--dark);">— Lucas M.</strong>
+            <div class="engagement-card">
+              <div class="engagement-icon">🛡️</div>
+              <h3 style="font-size:20px; font-weight:800; color:var(--dark); margin-bottom:10px;">Savoir-faire & Exigence qualité</h3>
+              <p style="color:#475569; font-size:15px;">En tant que spécialiste en nettoyage animal chat chien, nous mettons un point d'honneur à travailler dans les règles de l'art avec des équipements et produits rigoureusement sélectionnés.</p>
             </div>
           
+            <div class="engagement-card">
+              <div class="engagement-icon">🤝</div>
+              <h3 style="font-size:20px; font-weight:800; color:var(--dark); margin-bottom:10px;">Proximité & Réactivité locale</h3>
+              <p style="color:#475569; font-size:15px;">Implantés à 2 Chemin de Chardonneret, nous privilégions la relation de confiance, le respect des délais annoncés et un accompagnement attentif avant, pendant et après notre intervention.</p>
+            </div>
+          
+        </div>
+
+        <div class="google-placeholder">
+          <div class="google-badge">⭐ Emplacement réservé • Avis Google vérifiés</div>
+          <h3 style="font-size:22px; font-weight:800; color:var(--dark); margin-bottom:10px;">Vos vrais avis clients s'afficheront ici</h3>
+          <p style="color:#475569; font-size:15px; max-width:640px; margin:0 auto 20px;">
+            Afin de garantir une transparence totale, nous n'affichons aucun avis fictif sur cette maquette. Lors de la mise en ligne de votre site définitif, cet espace sera directement connecté à votre <strong>fiche Google Business Profile</strong> pour afficher automatiquement vos véritables retours clients.
+          </p>
+          <button class="btn-primary" onclick="showPage('contact')">Demander un devis à Bulle</button>
         </div>
       </div>
     </section>
@@ -277,7 +277,7 @@
             <div class="form-group"><label>Votre nom complet</label><input type="text" placeholder="Jean Dupont" required></div>
             <div class="form-group"><label>Téléphone ou E-mail</label><input type="text" placeholder="06 12 34 56 78" required></div>
             <div class="form-group"><label>Prestation souhaitée</label>
-              <select><option>Toilettage complet</option><option>Bain & Séchage</option><option>Soins spécifiques</option></select>
+              <select><option>Toilettage complet</option><option>Bain & Séchage</option><option>Soins du pelage</option></select>
             </div>
             <div class="form-group"><label>Votre message</label><textarea rows="4" placeholder="Décrivez brièvement votre besoin..."></textarea></div>
             <button type="submit" class="btn-primary" style="width:100%;">Envoyer ma demande</button>
@@ -287,156 +287,17 @@
     </section>
   </main>
 
-  <!-- CHATBOT IA CONNECTÉ -->
-  <button class="chat-launcher" onclick="toggleChat()">💬 Assistant Bulle</button>
-  <div class="chat-box" id="chatBox">
-    <div class="chat-head">
-      <div>
-        <strong style="display:block; font-size:14px;">Assistant IA • Bulle</strong>
-        <span style="font-size:11px; color:#86efac;">● IA active • Réponse instantanée</span>
-      </div>
-      <button onclick="toggleChat()" style="background:none; border:none; color:#fff; font-size:18px; cursor:pointer;">✕</button>
-    </div>
-    <div class="chat-messages" id="chatMessages">
-      <div class="msg bot">Bonjour 👋 Je suis l'assistant virtuel de <strong>Bulle</strong> (Nettoyage animal chat chien). Posez-moi vos questions sur nos prestations, nos horaires ou demandez un devis !</div>
-    </div>
-    <div class="quick-replies">
-      <button class="qr-btn" onclick="askBot('Quelles sont vos prestations ?')">✨ Prestations</button>
-      <button class="qr-btn" onclick="askBot('Je souhaite un devis ou un rendez-vous')">📝 Devis / RDV</button>
-      <button class="qr-btn" onclick="askBot('Quels sont vos horaires et votre secteur ?')">🕒 Horaires & Secteur</button>
-      <button class="qr-btn" onclick="askBot('Je souhaite être rappelé')">📞 Être rappelé</button>
-    </div>
-    <div class="chat-input-row">
-      <input type="text" id="chatInput" placeholder="Posez votre question..." onkeypress="if(event.key==='Enter') sendChat()">
-      <button onclick="sendChat()">Envoyer</button>
-    </div>
-  </div>
-
   <footer>
-    © 2026 <strong style="color:#fff;">Bulle</strong> — Tous droits réservés | Pack Croissance IA par L'Enseigne Digitale
+    © 2026 <strong style="color:#fff;">Bulle</strong> — Tous droits réservés | Maquette interactive réalisée par L'Enseigne Digitale
   </footer>
 
   <script>
-    const KB = {"entreprise":"Bulle","activite":"Nettoyage animal chat chien","telephone":"33680943985","email":"jeremy.bourgeais@gmail.com","adresse":"2 Chemin de Chardonneret","horaires":"lundi au vendredi 9h - 18h","accroche":"toilettage des chiens et des chats","services":["Toilettage complet : Nous offrons un toilettage complet qui comprend coupe, brossage et finition soignée. Nos gestes précis respectent la sensibilité de chaque animal. Le résultat : un pelage sain, brillant et un compagnon heureux.","Bain & Séchage : Un bain doux avec des produits hypoallergéniques élimine les impuretés sans irriter la peau. Le séchage est réalisé à température maîtrisée pour éviter tout stress. Votre animal ressort frais, propre et détendu.","Soins spécifiques : Nous proposons des soins adaptés : coupe d'ongles, nettoyage des oreilles et traitements anti-puces. Chaque geste est réalisé avec attention pour le confort de votre animal. Vous bénéficiez d’un suivi complet pour sa santé cutanée."]};
-    const API_KEY = ["gsk_", "VQNYfiOJQTAxRUisuktzWGdyb3", "FYll1FTRSGSXLS49PSpm647sAa"].join("");
-    const WEBHOOK_URL = "https://signal-soa-terrorism-contributors.trycloudflare.com/webhook/demande-chatbot";
-
-    const chatHistory = [
-      {
-        role: "system",
-        content: `Tu es l'assistant client virtuel officiel de "${KB.entreprise}" (métier / secteur : ${KB.activite}).
-Voici les informations officielles de l'entreprise :
-- Adresse / Zone d'intervention : ${KB.adresse}
-- Horaires : ${KB.horaires}
-- Téléphone : ${KB.telephone}
-- E-mail : ${KB.email}
-- Prestations : ${KB.services.join(' | ')}
-
-RÈGLES STRICTES :
-1. Réponds de manière chaleureuse, professionnelle et concise (3 à 4 phrases max) en français, en adaptant naturellement ton vocabulaire au métier (${KB.activite}).
-2. Si la question est HORS SUJET (cuisine, politique, code, météo, blagues, culture générale sans lien avec ${KB.activite}), refuse poliment en une phrase et propose ton aide sur les prestations, horaires ou une demande de devis/rendez-vous.
-3. QUALIFICATION DE DEMANDE (Devis, Rendez-vous, Intervention ou Rappel) : Dès qu'un visiteur souhaite un devis, un rendez-vous, une intervention ou être rappelé, demande-lui poliment en une seule fois les informations manquantes parmi :
-   - Son nom complet
-   - Son téléphone (ou e-mail)
-   - La nature précise de son besoin / prestation
-   - Ses disponibilités souhaitées (jour, créneau préféré, ou degré d'urgence)
-4. Dès que tu as ces éléments, confirme au client que sa demande a bien été transmise à l'équipe de ${KB.entreprise} qui le recontactera rapidement, ET ajoute impérativement tout à la fin de ton message cette balise technique sur une seule ligne :
-###DEMANDE_DATA###{"type":"Devis / RDV / Rappel","client":"Nom du client","contact":"Téléphone ou email","besoin":"Description du besoin","disponibilites":"Créneau ou urgence"}###END_DEMANDE###`
-      }
-    ];
-
     function showPage(id) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       document.getElementById('page-' + id).classList.add('active');
       document.getElementById('btn-' + id).classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function toggleChat() {
-      document.getElementById('chatBox').classList.toggle('open');
-    }
-    function appendMsg(text, sender, id = null) {
-      const box = document.getElementById('chatMessages');
-      const div = document.createElement('div');
-      div.className = 'msg ' + sender;
-      if (id) div.id = id;
-      div.textContent = text;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-      return div;
-    }
-
-    async function sendDemandeToWebhook(demandeJson) {
-      try {
-        await fetch(WEBHOOK_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            date: new Date().toLocaleString('fr-FR'),
-            entreprise: KB.entreprise,
-            emailEntreprise: KB.email,
-            ...demandeJson
-          })
-        });
-      } catch (e) {
-        console.error("Erreur envoi Webhook:", e);
-      }
-    }
-
-    async function askBot(q) {
-      appendMsg(q, 'user');
-      chatHistory.push({ role: "user", content: q });
-      const loadingId = "msg-" + Date.now();
-      appendMsg("En train d'écrire...", 'bot', loadingId);
-
-      try {
-        const cleanKey = API_KEY.replace(/\s+/g, '');
-        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": "Bearer " + cleanKey
-          },
-          body: JSON.stringify({
-            model: "openai/gpt-oss-120b",
-            temperature: 0.4,
-            max_tokens: 800,
-            messages: chatHistory
-          })
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          document.getElementById(loadingId).textContent = "Je vous invite à nous contacter directement au " + KB.telephone + " pour toute demande.";
-          return;
-        }
-
-        let rawReply = data.choices?.[0]?.message?.content || "Je vous invite à nous contacter directement au " + KB.telephone + " pour toute demande.";
-        let visibleReply = rawReply;
-
-        if (rawReply.includes("###DEMANDE_DATA###")) {
-          const parts = rawReply.split("###DEMANDE_DATA###");
-          visibleReply = parts[0].trim() || "Votre demande a bien été prise en compte ! Notre équipe vous recontactera très rapidement.";
-          const jsonPart = parts[1].replace("###END_DEMANDE###", "").trim();
-          try {
-            const parsedData = JSON.parse(jsonPart);
-            await sendDemandeToWebhook(parsedData);
-          } catch (parseErr) {
-            console.error("Erreur lecture JSON:", parseErr, jsonPart);
-          }
-        }
-
-        document.getElementById(loadingId).textContent = visibleReply;
-        chatHistory.push({ role: "assistant", content: visibleReply });
-      } catch (err) {
-        document.getElementById(loadingId).textContent = "Désolé, je rencontre un petit souci technique. Vous pouvez nous joindre directement au " + KB.telephone + " !";
-      }
-    }
-
-    function sendChat() {
-      const input = document.getElementById('chatInput');
-      if (!input.value.trim()) return;
-      askBot(input.value.trim());
-      input.value = '';
     }
   </script>
 </body>
