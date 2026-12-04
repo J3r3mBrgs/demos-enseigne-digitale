@@ -43,10 +43,8 @@
     .atout-icon { font-size:24px; background:var(--light); padding:10px; border-radius:10px; }
     .atout-item strong { display:block; font-size:17px; color:#0f172a; margin-bottom:4px; }
     .atout-item p { font-size:14px; color:#475569; }
-    .review-card { background:var(--light); border:1px solid var(--border); border-radius:16px; padding:28px; }
-    .stars { color:#f59e0b; font-size:18px; margin-bottom:12px; }
-    .review-card p { font-style:italic; color:#1e293b; font-size:15px; }
-    .review-author { margin-top:16px; font-weight:700; font-size:13px; color:var(--primary); }
+    .google-placeholder { background:var(--light); border:2px dashed var(--border); border-radius:22px; padding:40px 28px; text-align:center; max-width:820px; margin:0 auto; }
+    .google-badge { display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--border); padding:6px 14px; border-radius:999px; font-size:13px; font-weight:700; color:var(--primary); margin-bottom:14px; }
     .contact-box { background:linear-gradient(135deg,var(--dark),var(--primary)); color:#fff; border-radius:20px; padding:48px; display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:36px; align-items:center; }
     .contact-box h2 { font-size:28px; margin-bottom:18px; }
     .contact-box p { margin-bottom:10px; color:#e2e8f0; font-size:15px; }
@@ -55,21 +53,21 @@
   </style>
 </head>
 <body>
-  <div class="preview-bar">✨ Maquette sur-mesure conçue pour <strong>La belle coupe</strong> par <strong>L'Enseigne Digitale</strong></div>
+  <div class="preview-bar">✨ Maquette <strong>Pack Essentiel</strong> conçue sur-mesure pour <strong>La belle coupe</strong> par <strong>L'Enseigne Digitale</strong></div>
   <header>
     <div class="brand">La belle coupe</div>
     <nav>
       <a href="#prestations">Prestations</a>
       <a href="#engagements">Engagements</a>
-      <a href="#avis">Avis</a>
+      <a href="#avis">Avis Google</a>
       <a href="#contact">Contact</a>
       <a href="tel:0680943985" class="btn">📞 06 80 94 39 85</a>
     </nav>
   </header>
   <section class="hero">
     <div class="badge">Coiffeur • Houdan</div>
-    <h1>Élégance capillaire pour chaque moment à Houdan</h1>
-    <p>Chez La belle coupe, nous sublimons vos cheveux avec expertise, créativité et une ambiance luxueuse, vous garantissant un résultat impeccable à chaque visite.</p>
+    <h1>Sublimez votre style avec La belle coupe</h1>
+    <p>Notre équipe de professionnels passionnés vous accueille dans un cadre élégant, garantissant une coupe parfaite et un moment de bien‑être.</p>
     <div class="hero-btns">
       <a href="tel:0680943985" class="btn btn-white">📞 Appeler maintenant</a>
       <a href="#prestations" class="btn">Découvrir nos prestations</a>
@@ -78,22 +76,28 @@
   <div class="trust-strip">
     <span>✅ Devis gratuit & sans engagement</span>
     <span>📍 Intervention sur Houdan</span>
-    <span>⭐ Artisans qualifiés & réactifs</span>
+    <span>⭐ Savoir-faire local & réactivité</span>
   </div>
   <section id="prestations" class="section">
     <div class="section-head"><div class="tag">Savoir-faire</div><h2 class="section-title">Nos Prestations & Spécialités</h2></div>
-    <div class="grid-3"><div class="card"><div class="card-icon">✂️</div><h3>Coupe Femme</h3><p>Une coupe raffinée qui met en valeur chaque trait de votre visage. Vous repartez avec un style élégant et une confiance renouvelée.</p></div><div class="card"><div class="card-icon">👨</div><h3>Coupe Homme</h3><p>Un rasage précis et une coupe moderne adaptés à votre personnalité. Vous profitez d’un look soigné qui reflète votre caractère.</p></div><div class="card"><div class="card-icon">👧</div><h3>Coupe Enfant</h3><p>Une coupe ludique et confortable, pensée pour les plus jeunes. Ils sortent du fauteuil avec le sourire et une chevelure parfaite.</p></div></div>
+    <div class="grid-3"><div class="card"><div class="card-icon">✂️</div><h3>Coupe Femme</h3><p>Une coupe sur‑mesure qui met en valeur votre féminité. Nos coiffeuses utilisent les dernières tendances pour un résultat élégant et durable.</p></div><div class="card"><div class="card-icon">✂️</div><h3>Coupe Homme</h3><p>Un style moderne adapté à votre personnalité. Nous vous conseillons les coupes qui soulignent votre assurance et votre élégance.</p></div><div class="card"><div class="card-icon">✂️</div><h3>Coupe Enfant</h3><p>Des coupes ludiques et confortables pour les plus jeunes. Un moment doux où chaque enfant se sent spécial et bien soigné.</p></div></div>
   </section>
   <section id="engagements" class="atouts-band">
     <div class="section">
-      <div class="section-head"><div class="tag">Pourquoi nous choisir</div><h2 class="section-title">L'exigence au service de vos projets</h2></div>
-      <div class="grid-3"><div class="atout-item"><span class="atout-icon">💎</span><div><strong>Qualité Premium</strong><p>Nous utilisons des produits de prestige pour garantir brillance et tenue exceptionnelle.</p></div></div><div class="atout-item"><span class="atout-icon">⏰</span><div><strong>Flexibilité horaire</strong><p>Nos créneaux du lundi au vendredi vous offrent une disponibilité adaptée à votre emploi du temps.</p></div></div><div class="atout-item"><span class="atout-icon">🤝</span><div><strong>Accueil chaleureux</strong><p>Notre équipe vous reçoit dans un cadre élégant où chaque client se sent privilégié.</p></div></div></div>
+      <div class="section-head"><div class="tag">Nos Engagements</div><h2 class="section-title">L'exigence au service de vos projets</h2></div>
+      <div class="grid-3"><div class="atout-item"><span class="atout-icon">🤝</span><div><strong>Accueil personnalisé</strong><p>Chaque client bénéficie d’un conseil dédié pour une coupe qui reflète son style unique.</p></div></div><div class="atout-item"><span class="atout-icon">💎</span><div><strong>Produits haut de gamme</strong><p>Nous utilisons des marques premium pour garantir brillance, tenue et santé de vos cheveux.</p></div></div><div class="atout-item"><span class="atout-icon">⏰</span><div><strong>Respect des horaires</strong><p>Nous honorons vos rendez‑vous pour que votre journée se déroule sans imprévus.</p></div></div></div>
     </div>
   </section>
   <section id="avis" class="section">
-    <div class="section-head"><div class="tag">Satisfaction</div><h2 class="section-title">Ce que disent nos clients</h2></div>
-    <div class="grid-3"><div class="review-card"><div class="stars">★★★★★</div><p>« Vos meilleurs témoignages clients seront mis en avant ici pour rassurer vos futurs contacts dès leur arrivée sur le site. »</p><div class="review-author">Emplacement réservé • Vos avis Google</div></div><div class="review-card"><div class="stars">★★★★★</div><p>« Partagez l’expérience de vos clients locaux sur la qualité de vos interventions, votre ponctualité et vos conseils. »</p><div class="review-author">Emplacement réservé • Retours chantiers</div></div><div class="review-card"><div class="stars">★★★★★</div><p>« Un espace dédié pour valoriser votre réputation à Houdan et déclencher davantage d’appels. »</p><div class="review-author">Emplacement réservé • Recommandations</div></div></div>
-    
+    <div class="section-head"><div class="tag">Réputation & Confiance</div><h2 class="section-title">Vos avis clients vérifiés</h2></div>
+    <div class="google-placeholder">
+      <div class="google-badge">⭐ Emplacement réservé • Avis Google vérifiés</div>
+      <h3 style="font-size:22px; font-weight:800; color:#0f172a; margin-bottom:10px;">Vos vrais avis clients s'afficheront ici</h3>
+      <p style="color:#475569; font-size:15px; max-width:640px; margin:0 auto;">
+        Afin de garantir une transparence totale, nous n'affichons aucun avis fictif sur cette maquette. Lors de la mise en ligne de votre site définitif, cet espace sera directement connecté à votre <strong>fiche Google Business Profile</strong> pour afficher automatiquement vos véritables retours clients.
+      </p>
+      <div style="margin-top:20px;"><a href="tel:0680943985" class="btn">📞 Contacter La belle coupe</a></div>
+    </div>
   </section>
   <section id="contact" class="section" style="padding-top:0;">
     <div class="contact-box">
