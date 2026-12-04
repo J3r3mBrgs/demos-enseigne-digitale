@@ -3,399 +3,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>La belle coupe — Coiffeur (Pack Croissance + IA)</title>
+  <title>La belle coupe — Coiffeur</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --primary: #b45309;
-      --dark: #18181b;
-      --accent: #d97706;
-      --soft: #fffbeb;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; color: #1e293b; background: #ffffff; line-height: 1.6; }
-    .demo-bar { background: linear-gradient(90deg, #0f172a, #1e1b4b); color: #f8fafc; text-align: center; padding: 10px 16px; font-size: 13px; font-weight: 500; }
-    .demo-bar span { color: #a78bfa; font-weight: 700; }
-    header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; }
-    .nav-wrap { max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    .brand { font-size: 21px; font-weight: 800; color: var(--dark); text-decoration: none; display: flex; align-items: center; gap: 10px; }
-    .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--primary); }
-    nav { display: flex; gap: 8px; flex-wrap: wrap; }
-    .nav-btn { background: transparent; border: none; padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; color: #475569; cursor: pointer; transition: 0.2s; font-family: inherit; }
-    .nav-btn:hover { background: var(--soft); color: var(--primary); }
-    .nav-btn.active { background: var(--primary); color: #fff; }
-    .page { display: none; animation: fadeIn 0.35s ease; }
-    .page.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-    .hero { background: linear-gradient(135deg, var(--soft) 0%, #ffffff 100%); padding: 64px 0 80px; border-bottom: 1px solid #e2e8f0; }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
-    .badge { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 1px solid #e2e8f0; color: var(--primary); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    h1 { font-size: clamp(32px, 4vw, 48px); font-weight: 800; color: var(--dark); line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.02em; }
-    .hero p { font-size: 17px; color: #475569; margin-bottom: 32px; max-width: 580px; }
-    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
-    .btn-primary { background: var(--primary); color: #fff; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 15px; border: none; cursor: pointer; text-decoration: none; transition: 0.2s; box-shadow: 0 10px 20px -6px rgba(0,0,0,0.2); }
-    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
-    .btn-secondary { background: #fff; color: var(--dark); padding: 14px 24px; border-radius: 12px; font-weight: 700; font-size: 15px; border: 1px solid #cbd5e1; cursor: pointer; transition: 0.2s; }
-    .btn-secondary:hover { background: #f8fafc; }
-    .hero-img-wrap { position: relative; }
-    .hero-img { width: 100%; height: 420px; object-fit: cover; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.18); }
-    .floating-card { position: absolute; bottom: -20px; left: -20px; background: #fff; padding: 16px 20px; border-radius: 16px; box-shadow: 0 15px 30px rgba(0,0,0,0.12); border: 1px solid #f1f5f9; display: flex; align-items: center; gap: 12px; }
-    .floating-stars { color: #f59e0b; font-size: 16px; letter-spacing: 2px; }
-    .stats-band { background: var(--dark); color: #fff; padding: 36px 0; }
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
-    .stat-item { padding: 12px; border-right: 1px solid rgba(255,255,255,0.12); font-weight: 700; font-size: 17px; }
-    .stat-item:last-child { border-right: none; }
-    .section { padding: 76px 0; }
-    .section-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
-    .section-head h2 { font-size: 32px; font-weight: 800; color: var(--dark); margin-bottom: 12px; }
-    .section-head p { color: #64748b; font-size: 16px; }
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 28px; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: 0.25s; display: flex; flex-direction: column; }
-    .card:hover { transform: translateY(-5px); box-shadow: 0 20px 35px rgba(0,0,0,0.08); }
-    .card-img { width: 100%; height: 200px; object-fit: cover; }
-    .card-body { padding: 26px; flex: 1; display: flex; flex-direction: column; }
-    .pill { display: inline-block; align-self: flex-start; background: var(--soft); color: var(--primary); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
-    .card h3 { font-size: 20px; font-weight: 800; color: var(--dark); margin-bottom: 10px; }
-    .card p { color: #475569; font-size: 15px; margin-bottom: 20px; flex: 1; }
-    .card-link { color: var(--primary); font-weight: 700; font-size: 14px; background: none; border: none; cursor: pointer; text-align: left; padding: 0; }
-    .reviews-bg { background: var(--soft); }
-    .review-card { background: #fff; padding: 28px; border-radius: 20px; border: 1px solid #e2e8f0; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; background: #fff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
-    .info-box { background: var(--dark); color: #fff; padding: 32px; border-radius: 18px; display: flex; flex-direction: column; justify-content: space-between; }
-    .info-item { margin-bottom: 20px; }
-    .info-item small { display: block; color: #94a3b8; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
-    .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #334155; }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; font-size: 14px; }
-    footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 32px 24px; font-size: 14px; }
-
-    /* WIDGET CHATBOT IA PACK CROISSANCE */
-    .chat-launcher { position: fixed; bottom: 24px; right: 24px; z-index: 999; background: var(--primary); color: #fff; border: none; border-radius: 999px; padding: 14px 22px; font-weight: 700; font-size: 14px; cursor: pointer; box-shadow: 0 15px 30px rgba(0,0,0,0.25); display: flex; align-items: center; gap: 10px; font-family: inherit; transition: 0.2s; }
-    .chat-launcher:hover { transform: scale(1.04); }
-    .chat-box { position: fixed; bottom: 86px; right: 24px; z-index: 999; width: 370px; max-width: calc(100vw - 32px); background: #fff; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.28); border: 1px solid #e2e8f0; overflow: hidden; display: none; flex-direction: column; }
-    .chat-box.open { display: flex; animation: fadeIn 0.25s ease; }
-    .chat-head { background: var(--dark); color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
-    .chat-messages { height: 300px; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: #f8fafc; }
-    .msg { padding: 10px 14px; border-radius: 14px; font-size: 13.5px; max-width: 85%; line-height: 1.45; white-space: pre-line; }
-    .msg.bot { background: #fff; border: 1px solid #e2e8f0; color: #1e293b; align-self: flex-start; border-bottom-left-radius: 4px; }
-    .msg.user { background: var(--primary); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-    .quick-replies { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 16px; background: #f8fafc; border-top: 1px solid #e2e8f0; }
-    .qr-btn { background: var(--soft); color: var(--primary); border: 1px solid #cbd5e1; border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
-    .chat-input-row { display: flex; border-top: 1px solid #e2e8f0; background: #fff; }
-    .chat-input-row input { flex: 1; border: none; padding: 12px 14px; font-size: 13.5px; outline: none; font-family: inherit; }
-    .chat-input-row button { background: var(--primary); color: #fff; border: none; padding: 0 18px; font-weight: 700; cursor: pointer; }
-
-    @media (max-width: 860px) {
-      .hero-grid, .contact-grid, .stats-grid { grid-template-columns: 1fr; }
-      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); }
-      .floating-card { position: static; margin-top: 16px; }
-    }
+    :root { --primary:#18181b; --dark:#09090b; --light:#fefce8; --border:#fde047; --accent:#eab308; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
+    html { scroll-behavior:smooth; }
+    body { color:#1f2937; line-height:1.65; background:#fff; }
+    .preview-bar { background:#0f172a; color:#f8fafc; text-align:center; padding:10px 16px; font-size:13px; }
+    .preview-bar strong { color:#fbbf24; }
+    header { background:rgba(255,255,255,0.97); backdrop-filter:blur(10px); border-bottom:1px solid #e2e8f0; padding:16px 6%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; position:sticky; top:0; z-index:50; }
+    .brand { font-size:22px; font-weight:800; color:var(--primary); letter-spacing:-0.5px; }
+    nav { display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+    nav a { text-decoration:none; color:#334155; font-weight:600; font-size:14px; }
+    nav a:hover { color:var(--primary); }
+    .btn { display:inline-block; background:var(--primary); color:#fff; padding:13px 26px; border-radius:10px; text-decoration:none; font-weight:700; font-size:15px; box-shadow:0 8px 20px rgba(0,0,0,0.15); transition:transform 0.15s,opacity 0.2s; }
+    .btn:hover { transform:translateY(-2px); opacity:0.95; }
+    .hero { background:linear-gradient(135deg,rgba(15,23,42,0.82),rgba(15,23,42,0.62)),url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; color:#fff; padding:120px 6% 100px; text-align:center; }
+    .badge { display:inline-block; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.32); backdrop-filter:blur(6px); padding:8px 20px; border-radius:50px; font-size:13px; font-weight:600; margin-bottom:22px; }
+    .hero h1 { font-size:clamp(34px,4.8vw,56px); font-weight:800; line-height:1.14; max-width:860px; margin:0 auto 20px; letter-spacing:-1px; }
+    .hero p { max-width:660px; margin:0 auto 36px; font-size:18px; color:#f1f5f9; }
+    .hero-btns { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+    .btn-white { background:#fff; color:#0f172a; }
+    .trust-strip { background:var(--dark); color:#fff; padding:22px 6%; display:flex; justify-content:center; gap:42px; flex-wrap:wrap; font-size:14px; font-weight:600; }
+    .trust-strip span { display:flex; align-items:center; gap:8px; }
+    .section { padding:84px 6%; max-width:1140px; margin:0 auto; }
+    .section-head { text-align:center; max-width:660px; margin:0 auto 52px; }
+    .tag { text-transform:uppercase; font-size:12px; font-weight:800; letter-spacing:1.5px; color:var(--primary); margin-bottom:8px; }
+    .section-title { font-size:34px; font-weight:800; color:#0f172a; letter-spacing:-0.6px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:28px; }
+    .card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:32px; box-shadow:0 10px 30px rgba(15,23,42,0.05); transition:transform 0.2s,box-shadow 0.2s; }
+    .card:hover { transform:translateY(-5px); box-shadow:0 16px 36px rgba(15,23,42,0.09); }
+    .card-icon { width:56px; height:56px; background:var(--light); border:1px solid var(--border); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:28px; margin-bottom:20px; }
+    .card h3 { font-size:20px; font-weight:700; margin-bottom:12px; color:#0f172a; }
+    .card p { color:#475569; font-size:15px; }
+    .atouts-band { background:#f8fafc; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; }
+    .atout-item { display:flex; gap:16px; align-items:flex-start; background:#fff; padding:26px; border-radius:14px; border:1px solid #e2e8f0; box-shadow:0 4px 14px rgba(15,23,42,0.03); }
+    .atout-icon { font-size:24px; background:var(--light); padding:10px; border-radius:10px; }
+    .atout-item strong { display:block; font-size:17px; color:#0f172a; margin-bottom:4px; }
+    .atout-item p { font-size:14px; color:#475569; }
+    .review-card { background:var(--light); border:1px solid var(--border); border-radius:16px; padding:28px; }
+    .stars { color:#f59e0b; font-size:18px; margin-bottom:12px; }
+    .review-card p { font-style:italic; color:#1e293b; font-size:15px; }
+    .review-author { margin-top:16px; font-weight:700; font-size:13px; color:var(--primary); }
+    .contact-box { background:linear-gradient(135deg,var(--dark),var(--primary)); color:#fff; border-radius:20px; padding:48px; display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:36px; align-items:center; }
+    .contact-box h2 { font-size:28px; margin-bottom:18px; }
+    .contact-box p { margin-bottom:10px; color:#e2e8f0; font-size:15px; }
+    .cta-card { background:#fff; color:#0f172a; padding:32px; border-radius:16px; text-align:center; }
+    footer { background:#0f172a; color:#94a3b8; text-align:center; padding:36px 6%; font-size:14px; }
   </style>
 </head>
 <body>
-  <div class="demo-bar">🚀 Maquette <span>Pack Croissance + Assistant IA 24/7</span> conçue sur-mesure pour <span>La belle coupe</span></div>
+  <div class="preview-bar">✨ Maquette sur-mesure conçue pour <strong>La belle coupe</strong> par <strong>L'Enseigne Digitale</strong></div>
   <header>
-    <div class="nav-wrap">
-      <a href="#" class="brand" onclick="showPage('accueil'); return false;"><span class="brand-dot"></span>La belle coupe</a>
-      <nav>
-        <button class="nav-btn active" id="btn-accueil" onclick="showPage('accueil')">Accueil</button>
-        <button class="nav-btn" id="btn-prestations" onclick="showPage('prestations')">Nos Prestations</button>
-        <button class="nav-btn" id="btn-avis" onclick="showPage('avis')">Avis & Engagements</button>
-        <button class="nav-btn" id="btn-contact" onclick="showPage('contact')">Contact & Devis</button>
-      </nav>
-    </div>
+    <div class="brand">La belle coupe</div>
+    <nav>
+      <a href="#prestations">Prestations</a>
+      <a href="#engagements">Engagements</a>
+      <a href="#avis">Avis</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:0680943985" class="btn">📞 06 80 94 39 85</a>
+    </nav>
   </header>
-
-  <main id="page-accueil" class="page active">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <div class="badge">● Coiffeur • Assistant IA actif</div>
-          <h1>Une coupe qui sublime votre style à Houdan</h1>
-          <p>Chez La Belle Coupe, chaque visite devient un moment de bien‑être. Nos coiffeurs experts vous accueillent dans une ambiance chaleureuse et personnalisée.</p>
-          <div class="cta-row">
-            <button class="btn-primary" onclick="showPage('contact')">Demander un devis gratuit</button>
-            <button class="btn-secondary" onclick="toggleChat()">💬 Poser une question à l'IA</button>
-          </div>
-        </div>
-        <div class="hero-img-wrap">
-          <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1000&q=80" alt="La belle coupe" class="hero-img">
-          <div class="floating-card">
-            <div>
-              <div class="floating-stars">★★★★★</div>
-              <strong style="font-size:14px; color:#0f172a;">4,9/5 • Clients vérifiés</strong>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="stats-band">
-      <div class="container stats-grid">
-        <div class="stat-item">✓ +15 ans d'expertise capillaire</div>
-        <div class="stat-item">⚡ Devis gratuit sous 24 h</div>
-        <div class="stat-item">🤖 Assistant client 24h/24</div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Nos domaines d'intervention</h2>
-          <p>Des solutions adaptées aux particuliers et professionnels, réalisées avec exigence.</p>
-        </div>
-        <div class="cards-grid">
-          
-            <div class="card">
-              <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Coupe Femme" class="card-img">
-              <div class="card-body">
-                <span class="pill">Mise en valeur personnalisée</span>
-                <h3>Coupe Femme</h3>
-                <p>Notre coupe femme allie tendance et soin du cheveu. Nous analysons la texture de vos cheveux pour choisir la technique la plus adaptée. Vous repartez avec une silhouette qui met en valeur votre personnalité.</p>
-                <button class="card-link" onclick="showPage('contact')">Demander un devis →</button>
-              </div>
-            </div>
-          
-            <div class="card">
-              <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80" alt="Coupe Homme" class="card-img">
-              <div class="card-body">
-                <span class="pill">Look soigné et moderne</span>
-                <h3>Coupe Homme</h3>
-                <p>La coupe homme est réalisée avec précision et rapidité. Nos coiffeurs maîtrisent les dernières tendances urbaines tout en respectant votre style classique. Le résultat est une allure nette qui booste votre confiance.</p>
-                <button class="card-link" onclick="showPage('contact')">Demander un devis →</button>
-              </div>
-            </div>
-          
-            <div class="card">
-              <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80" alt="Coupe Enfant" class="card-img">
-              <div class="card-body">
-                <span class="pill">Confort et plaisir</span>
-                <h3>Coupe Enfant</h3>
-                <p>La coupe enfant se fait dans la douceur et le jeu. Nous adaptons la longueur et le style à l'âge et aux envies de votre petit. Un résultat confortable qui rend les cheveux faciles à coiffer au quotidien.</p>
-                <button class="card-link" onclick="showPage('contact')">Demander un devis →</button>
-              </div>
-            </div>
-          
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <main id="page-prestations" class="page">
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Nos Prestations Détaillées</h2>
-          <p>Situé au cœur de Houdan, La Belle Coupe accueille les habitants du centre et des communes voisines telles que Les Mureaux, Les Essarts-le-Roi et Le Mesnil-le-Roi. Nous intervenons également à Saint‑Lubin‑la‑Vallée et à Saint‑Germain‑en-Laye, offrant un service de proximité à tous les amoureux de la coiffure.</p>
-        </div>
-        <div class="cards-grid">
-          
-            <div class="card">
-              <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" alt="Coupe Femme" class="card-img">
-              <div class="card-body">
-                <span class="pill">Mise en valeur personnalisée</span>
-                <h3>Coupe Femme</h3>
-                <p>Notre coupe femme allie tendance et soin du cheveu. Nous analysons la texture de vos cheveux pour choisir la technique la plus adaptée. Vous repartez avec une silhouette qui met en valeur votre personnalité.</p>
-                <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
-              </div>
-            </div>
-          
-            <div class="card">
-              <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80" alt="Coupe Homme" class="card-img">
-              <div class="card-body">
-                <span class="pill">Look soigné et moderne</span>
-                <h3>Coupe Homme</h3>
-                <p>La coupe homme est réalisée avec précision et rapidité. Nos coiffeurs maîtrisent les dernières tendances urbaines tout en respectant votre style classique. Le résultat est une allure nette qui booste votre confiance.</p>
-                <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
-              </div>
-            </div>
-          
-            <div class="card">
-              <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80" alt="Coupe Enfant" class="card-img">
-              <div class="card-body">
-                <span class="pill">Confort et plaisir</span>
-                <h3>Coupe Enfant</h3>
-                <p>La coupe enfant se fait dans la douceur et le jeu. Nous adaptons la longueur et le style à l'âge et aux envies de votre petit. Un résultat confortable qui rend les cheveux faciles à coiffer au quotidien.</p>
-                <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
-              </div>
-            </div>
-          
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <main id="page-avis" class="page reviews-bg">
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>La satisfaction de nos clients</h2>
-          <p>Découvrez les retours d'expérience sur nos interventions.</p>
-        </div>
-        <div class="cards-grid">
-          
-            <div class="review-card">
-              <div style="color:#f59e0b; font-size:18px; margin-bottom:10px;">★★★★★</div>
-              <p style="color:#334155; font-style:italic; margin-bottom:16px;">"Je suis ravie de ma nouvelle coupe, le résultat dépasse mes attentes et l'équipe a été très à l'écoute."</p>
-              <strong style="color:var(--dark);">— Emma L.</strong>
-            </div>
-          
-            <div class="review-card">
-              <div style="color:#f59e0b; font-size:18px; margin-bottom:10px;">★★★★★</div>
-              <p style="color:#334155; font-style:italic; margin-bottom:16px;">"Un service impeccable, j'ai retrouvé confiance en mon style grâce à leurs conseils experts."</p>
-              <strong style="color:var(--dark);">— Lucas M.</strong>
-            </div>
-          
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <main id="page-contact" class="page">
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Contactez La belle coupe</h2>
-          <p>Réponse rapide sous 24h ouvrées pour toute demande de renseignement ou de devis.</p>
-        </div>
-        <div class="contact-grid">
-          <div class="info-box">
-            <div>
-              <h3 style="font-size:22px; margin-bottom:24px;">Nos Coordonnées</h3>
-              <div class="info-item"><small>Téléphone</small><strong>33680943985</strong></div>
-              <div class="info-item"><small>E-mail</small><strong>jeremy.bourgeais@gmail.com</strong></div>
-              <div class="info-item"><small>Adresse & Secteur</small><strong>Houdan</strong></div>
-              <div class="info-item"><small>Horaires</small><strong>Lundi au Vendredi 9h - 18h</strong></div>
-            </div>
-            <div style="font-size:13px; color:#cbd5e1; border-top:1px solid rgba(255,255,255,0.15); padding-top:16px;">
-              Devis gratuit et sans engagement.
-            </div>
-          </div>
-          <form onsubmit="event.preventDefault(); alert('Merci ! Votre demande a bien été transmise à La belle coupe.');">
-            <div class="form-group"><label>Votre nom complet</label><input type="text" placeholder="Jean Dupont" required></div>
-            <div class="form-group"><label>Téléphone ou E-mail</label><input type="text" placeholder="06 12 34 56 78" required></div>
-            <div class="form-group"><label>Prestation souhaitée</label>
-              <select><option>Coupe Femme</option><option>Coupe Homme</option><option>Coupe Enfant</option></select>
-            </div>
-            <div class="form-group"><label>Votre message</label><textarea rows="4" placeholder="Décrivez brièvement votre besoin..."></textarea></div>
-            <button type="submit" class="btn-primary" style="width:100%;">Envoyer ma demande</button>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- CHATBOT IA CONNECTÉ -->
-  <button class="chat-launcher" onclick="toggleChat()">💬 Assistant La belle coupe</button>
-  <div class="chat-box" id="chatBox">
-    <div class="chat-head">
-      <div>
-        <strong style="display:block; font-size:14px;">Assistant IA • La belle coupe</strong>
-        <span style="font-size:11px; color:#86efac;">● IA active • Réponse instantanée</span>
-      </div>
-      <button onclick="toggleChat()" style="background:none; border:none; color:#fff; font-size:18px; cursor:pointer;">✕</button>
+  <section class="hero">
+    <div class="badge">Coiffeur • Houdan</div>
+    <h1>Élégance capillaire pour chaque moment à Houdan</h1>
+    <p>Chez La belle coupe, nous sublimons vos cheveux avec expertise, créativité et une ambiance luxueuse, vous garantissant un résultat impeccable à chaque visite.</p>
+    <div class="hero-btns">
+      <a href="tel:0680943985" class="btn btn-white">📞 Appeler maintenant</a>
+      <a href="#prestations" class="btn">Découvrir nos prestations</a>
     </div>
-    <div class="chat-messages" id="chatMessages">
-      <div class="msg bot">Bonjour 👋 Je suis l'assistant virtuel de <strong>La belle coupe</strong> (Coiffeur). Posez-moi vos questions sur nos prestations, nos horaires ou demandez un devis !</div>
-    </div>
-    <div class="quick-replies">
-      <button class="qr-btn" onclick="askBot('Quels sont vos horaires ?')">🕒 Horaires</button>
-      <button class="qr-btn" onclick="askBot('Quelles prestations proposez-vous ?')">✨ Prestations</button>
-      <button class="qr-btn" onclick="askBot('Où êtes-vous situés ?')">📍 Adresse</button>
-      <button class="qr-btn" onclick="askBot('Comment obtenir un devis ?')">📝 Devis</button>
-    </div>
-    <div class="chat-input-row">
-      <input type="text" id="chatInput" placeholder="Posez votre question..." onkeypress="if(event.key==='Enter') sendChat()">
-      <button onclick="sendChat()">Envoyer</button>
-    </div>
+  </section>
+  <div class="trust-strip">
+    <span>✅ Devis gratuit & sans engagement</span>
+    <span>📍 Intervention sur Houdan</span>
+    <span>⭐ Artisans qualifiés & réactifs</span>
   </div>
-
-  <footer>
-    © 2026 <strong style="color:#fff;">La belle coupe</strong> — Tous droits réservés | Pack Croissance IA par L'Enseigne Digitale
-  </footer>
-
-  <script>
-    const KB = {"entreprise":"La belle coupe","activite":"Coiffeur","telephone":"33680943985","email":"jeremy.bourgeais@gmail.com","adresse":"Houdan","horaires":"Lundi au Vendredi 9h - 18h","accroche":"Vos cheveux vous sublime","services":["Coupe Femme : Notre coupe femme allie tendance et soin du cheveu. Nous analysons la texture de vos cheveux pour choisir la technique la plus adaptée. Vous repartez avec une silhouette qui met en valeur votre personnalité.","Coupe Homme : La coupe homme est réalisée avec précision et rapidité. Nos coiffeurs maîtrisent les dernières tendances urbaines tout en respectant votre style classique. Le résultat est une allure nette qui booste votre confiance.","Coupe Enfant : La coupe enfant se fait dans la douceur et le jeu. Nous adaptons la longueur et le style à l'âge et aux envies de votre petit. Un résultat confortable qui rend les cheveux faciles à coiffer au quotidien."]};
-    const API_KEY = ["gsk_", "VQNYfiOJQTAxRUisuktzWGdyb3", "FYll1FTRSGSXLS49PSpm647sAa"].join("");
-    const chatHistory = [
-      {
-        role: "system",
-        content: `Tu es l'assistant client virtuel officiel de l'entreprise "${KB.entreprise}" (activité : ${KB.activite}).
-Voici les informations officielles de l'entreprise :
-- Adresse / Secteur : ${KB.adresse}
-- Horaires : ${KB.horaires}
-- Téléphone : ${KB.telephone}
-- E-mail : ${KB.email}
-- Prestations : ${KB.services.join(' | ')}
-
-RÈGLES STRICTES :
-1. Réponds de manière chaleureuse, professionnelle, concise (3 à 4 phrases max) et en français.
-2. Si l'utilisateur pose une question HORS SUJET (ex: recettes de cuisine, politique, code informatique, météo, blagues, culture générale sans lien avec ${KB.activite}), refuse poliment en une phrase en rappelant que tu es uniquement l'assistant de ${KB.entreprise} et propose-lui de l'aider sur les prestations, horaires ou un devis.
-3. N'invente jamais de prix précis s'ils ne sont pas mentionnés : invite plutôt le client à appeler le ${KB.telephone} ou à utiliser l'onglet "Contact & Devis" pour un devis gratuit personnalisé.`
-      }
-    ];
-
-    function showPage(id) {
-      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('page-' + id).classList.add('active');
-      document.getElementById('btn-' + id).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    function toggleChat() {
-      document.getElementById('chatBox').classList.toggle('open');
-    }
-    function appendMsg(text, sender, id = null) {
-      const box = document.getElementById('chatMessages');
-      const div = document.createElement('div');
-      div.className = 'msg ' + sender;
-      if (id) div.id = id;
-      div.textContent = text;
-      box.appendChild(div);
-      box.scrollTop = box.scrollHeight;
-      return div;
-    }
-    async function askBot(q) {
-      appendMsg(q, 'user');
-      chatHistory.push({ role: "user", content: q });
-      const loadingId = "msg-" + Date.now();
-      appendMsg("En train d'écrire...", 'bot', loadingId);
-
-      try {
-        const cleanKey = API_KEY.replace(/\s+/g, '');
-        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Authorization": "Bearer " + cleanKey
-          },
-          body: JSON.stringify({
-            model: "openai/gpt-oss-120b",
-            temperature: 0.4,
-            max_tokens: 250,
-            messages: chatHistory
-          })
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          document.getElementById(loadingId).textContent = "Je vous invite à nous contacter directement au " + KB.telephone + " pour toute demande.";
-          return;
-        }
-        const reply = data.choices?.[0]?.message?.content || "Je vous invite à nous contacter directement au " + KB.telephone + " pour toute demande.";
-        document.getElementById(loadingId).textContent = reply;
-        chatHistory.push({ role: "assistant", content: reply });
-      } catch (err) {
-        document.getElementById(loadingId).textContent = "Erreur connexion : " + err.message;
-      }
-    }
-    function sendChat() {
-      const input = document.getElementById('chatInput');
-      if (!input.value.trim()) return;
-      askBot(input.value.trim());
-      input.value = '';
-    }
-  </script>
+  <section id="prestations" class="section">
+    <div class="section-head"><div class="tag">Savoir-faire</div><h2 class="section-title">Nos Prestations & Spécialités</h2></div>
+    <div class="grid-3"><div class="card"><div class="card-icon">✂️</div><h3>Coupe Femme</h3><p>Une coupe raffinée qui met en valeur chaque trait de votre visage. Vous repartez avec un style élégant et une confiance renouvelée.</p></div><div class="card"><div class="card-icon">👨</div><h3>Coupe Homme</h3><p>Un rasage précis et une coupe moderne adaptés à votre personnalité. Vous profitez d’un look soigné qui reflète votre caractère.</p></div><div class="card"><div class="card-icon">👧</div><h3>Coupe Enfant</h3><p>Une coupe ludique et confortable, pensée pour les plus jeunes. Ils sortent du fauteuil avec le sourire et une chevelure parfaite.</p></div></div>
+  </section>
+  <section id="engagements" class="atouts-band">
+    <div class="section">
+      <div class="section-head"><div class="tag">Pourquoi nous choisir</div><h2 class="section-title">L'exigence au service de vos projets</h2></div>
+      <div class="grid-3"><div class="atout-item"><span class="atout-icon">💎</span><div><strong>Qualité Premium</strong><p>Nous utilisons des produits de prestige pour garantir brillance et tenue exceptionnelle.</p></div></div><div class="atout-item"><span class="atout-icon">⏰</span><div><strong>Flexibilité horaire</strong><p>Nos créneaux du lundi au vendredi vous offrent une disponibilité adaptée à votre emploi du temps.</p></div></div><div class="atout-item"><span class="atout-icon">🤝</span><div><strong>Accueil chaleureux</strong><p>Notre équipe vous reçoit dans un cadre élégant où chaque client se sent privilégié.</p></div></div></div>
+    </div>
+  </section>
+  <section id="avis" class="section">
+    <div class="section-head"><div class="tag">Satisfaction</div><h2 class="section-title">Ce que disent nos clients</h2></div>
+    <div class="grid-3"><div class="review-card"><div class="stars">★★★★★</div><p>« Vos meilleurs témoignages clients seront mis en avant ici pour rassurer vos futurs contacts dès leur arrivée sur le site. »</p><div class="review-author">Emplacement réservé • Vos avis Google</div></div><div class="review-card"><div class="stars">★★★★★</div><p>« Partagez l’expérience de vos clients locaux sur la qualité de vos interventions, votre ponctualité et vos conseils. »</p><div class="review-author">Emplacement réservé • Retours chantiers</div></div><div class="review-card"><div class="stars">★★★★★</div><p>« Un espace dédié pour valoriser votre réputation à Houdan et déclencher davantage d’appels. »</p><div class="review-author">Emplacement réservé • Recommandations</div></div></div>
+    
+  </section>
+  <section id="contact" class="section" style="padding-top:0;">
+    <div class="contact-box">
+      <div>
+        <h2>Infos Pratiques & Horaires</h2>
+        <p><strong>📍 Secteur d'intervention :</strong> Houdan</p>
+        <p><strong>📞 Téléphone direct :</strong> 06 80 94 39 85</p>
+        <p><strong>🕒 Horaires :</strong><br>Lundi au Vendredi 9h - 18h</p>
+      </div>
+      <div class="cta-card">
+        <h3 style="font-size:22px;margin-bottom:10px;">Un projet ou un devis ?</h3>
+        <p style="color:#475569;margin-bottom:22px;">Échangeons directement par téléphone pour étudier votre besoin.</p>
+        <a href="tel:0680943985" class="btn" style="width:100%;">📞 06 80 94 39 85</a>
+      </div>
+    </div>
+  </section>
+  <footer><p>© 2026 <strong>La belle coupe</strong> — Proposition sur-mesure réalisée par <strong>L'Enseigne Digitale</strong></p></footer>
 </body>
 </html>
