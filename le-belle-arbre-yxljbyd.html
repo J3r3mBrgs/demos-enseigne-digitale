@@ -35,9 +35,9 @@
     h1 { font-size: clamp(32px, 4vw, 48px); font-weight: 800; color: var(--dark); line-height: 1.15; margin-bottom: 20px; letter-spacing: -0.02em; }
     .hero p { font-size: 17px; color: #475569; margin-bottom: 32px; max-width: 580px; }
     .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
-    .btn-primary { background: var(--primary); color: #fff; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 15px; border: none; cursor: pointer; text-decoration: none; transition: 0.2s; box-shadow: 0 10px 20px -6px rgba(0,0,0,0.2); font-family: inherit; }
+    .btn-primary { background: var(--primary); color: #fff; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 15px; border: none; cursor: pointer; text-decoration: none; transition: 0.2s; box-shadow: 0 10px 20px -6px rgba(0,0,0,0.2); }
     .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
-    .btn-secondary { background: #fff; color: var(--dark); padding: 14px 24px; border-radius: 12px; font-weight: 700; font-size: 15px; border: 1px solid #cbd5e1; cursor: pointer; transition: 0.2s; font-family: inherit; }
+    .btn-secondary { background: #fff; color: var(--dark); padding: 14px 24px; border-radius: 12px; font-weight: 700; font-size: 15px; border: 1px solid #cbd5e1; cursor: pointer; transition: 0.2s; }
     .btn-secondary:hover { background: #f8fafc; }
     .hero-img-wrap { position: relative; }
     .hero-img { width: 100%; height: 420px; object-fit: cover; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.18); }
@@ -50,31 +50,27 @@
     .section-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
     .section-head h2 { font-size: 32px; font-weight: 800; color: var(--dark); margin-bottom: 12px; }
     .section-head p { color: #64748b; font-size: 16px; }
-    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
-    .about-tag { display: inline-block; text-transform: uppercase; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: var(--primary); margin-bottom: 10px; }
-    .about-box { background: var(--soft); border: 1px solid #e2e8f0; border-radius: 24px; padding: 32px; }
-    .speciality-pill { display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 14px 18px; border-radius: 14px; border: 1px solid #e2e8f0; margin-bottom: 12px; font-weight: 700; color: var(--dark); font-size: 15px; }
-    .speciality-pill span { color: var(--primary); font-size: 13px; font-weight: 600; }
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 28px; }
     .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: 0.25s; display: flex; flex-direction: column; }
     .card:hover { transform: translateY(-5px); box-shadow: 0 20px 35px rgba(0,0,0,0.08); }
-    .card-img { width: 100%; height: 210px; object-fit: cover; }
+    .card-img { width: 100%; height: 200px; object-fit: cover; }
     .card-body { padding: 26px; flex: 1; display: flex; flex-direction: column; }
     .pill { display: inline-block; align-self: flex-start; background: var(--soft); color: var(--primary); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
     .card h3 { font-size: 20px; font-weight: 800; color: var(--dark); margin-bottom: 10px; }
     .card p { color: #475569; font-size: 15px; margin-bottom: 20px; flex: 1; }
+    .card-link { color: var(--primary); font-weight: 700; font-size: 14px; background: none; border: none; cursor: pointer; text-align: left; padding: 0; }
     .reviews-bg { background: var(--soft); }
     .engagement-card { background: #fff; padding: 30px; border-radius: 20px; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
     .engagement-icon { width: 48px; height: 48px; border-radius: 14px; background: var(--soft); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; }
     .google-placeholder { margin-top: 48px; background: #fff; border: 2px dashed #cbd5e1; border-radius: 22px; padding: 36px 28px; text-align: center; max-width: 820px; margin-left: auto; margin-right: auto; }
     .google-badge { display: inline-flex; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 14px; }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; background: #fff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); align-items: stretch; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; background: #fff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
     .info-box { background: var(--dark); color: #fff; padding: 32px; border-radius: 18px; display: flex; flex-direction: column; justify-content: space-between; }
     .info-item { margin-bottom: 20px; }
     .info-item small { display: block; color: #94a3b8; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
-    .ai-contact-card { background: var(--soft); border: 1px solid #e2e8f0; border-radius: 18px; padding: 36px 32px; display: flex; flex-direction: column; justify-content: center; }
-    .ai-benefits { list-style: none; margin: 20px 0 28px; display: flex; flex-direction: column; gap: 12px; }
-    .ai-benefits li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #334155; font-weight: 500; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: #334155; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; font-size: 14px; }
     footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 32px 24px; font-size: 14px; }
 
     /* WIDGET CHATBOT IA PACK CROISSANCE */
@@ -94,7 +90,7 @@
     .chat-input-row button { background: var(--primary); color: #fff; border: none; padding: 0 18px; font-weight: 700; cursor: pointer; }
 
     @media (max-width: 860px) {
-      .hero-grid, .about-grid, .contact-grid, .stats-grid { grid-template-columns: 1fr; }
+      .hero-grid, .contact-grid, .stats-grid { grid-template-columns: 1fr; }
       .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); }
       .floating-card { position: static; margin-top: 16px; }
     }
@@ -119,11 +115,11 @@
       <div class="container hero-grid">
         <div>
           <div class="badge">● Paysagiste • Assistant IA actif</div>
-          <h1>Un extérieur qui vous ressemble à Chardonneret</h1>
-          <p>Nous sublimons vos espaces verts avec passion et expertise. Faites confiance à notre savoir‑faire pour un résultat à la fois esthétique et durable.</p>
+          <h1>Transformez vos espaces verts en havre de paix à Chardonneret</h1>
+          <p>Nous mettons notre expertise au service de votre extérieur pour le rendre à la fois beau et fonctionnel. Chaque projet est accompagné d’un suivi personnalisé et d’une garantie de satisfaction.</p>
           <div class="cta-row">
-            <button class="btn-primary" onclick="openChatWithPrompt('Je souhaite demander un devis gratuit')">💬 Demander un devis via l'IA</button>
-            <button class="btn-secondary" onclick="showPage('prestations')">Découvrir nos prestations</button>
+            <button class="btn-primary" onclick="showPage('contact')">Demander un devis gratuit</button>
+            <button class="btn-secondary" onclick="toggleChat()">💬 Poser une question à l'IA</button>
           </div>
         </div>
         <div class="hero-img-wrap">
@@ -131,7 +127,7 @@
           <div class="floating-card">
             <div>
               <strong style="display:block; font-size:14px; color:#0f172a;">✓ Devis gratuit & sans engagement</strong>
-              <span style="font-size:12.5px; color:#64748b;">Assistant IA disponible 24h/24 • Le Belle arbre</span>
+              <span style="font-size:12.5px; color:#64748b;">Intervention locale • Le Belle arbre</span>
             </div>
           </div>
         </div>
@@ -141,46 +137,49 @@
     <section class="stats-band">
       <div class="container stats-grid">
         <div class="stat-item">✓ +15 ans d'expérience</div>
-        <div class="stat-item">⚡ Devis gratuit sous 24 h</div>
+        <div class="stat-item">⚡ Devis gratuit sous 48h</div>
         <div class="stat-item">🤖 Assistant client 24h/24</div>
       </div>
     </section>
 
     <section class="section">
-      <div class="container about-grid">
-        <div>
-          <span class="about-tag">Présentation de l'entreprise</span>
-          <h2 style="font-size:32px; font-weight:800; color:var(--dark); margin-bottom:16px; line-height:1.2;">Votre partenaire de confiance en paysagiste</h2>
-          <p style="color:#475569; font-size:16px; margin-bottom:16px;">Le Belle arbre accompagne au quotidien les particuliers et professionnels autour de 2 Chemin de Chardonneret pour tous leurs besoins en paysagiste. Notre priorité : allier écoute, conseil personnalisé et prestations soignées afin de vous offrir un résultat à la hauteur de vos attentes.</p>
-          <p style="color:#475569; font-size:15px; margin-bottom:28px;">Basés au 2 Chemin de Chardonneret, nous intervenons dans les communes environnantes et leurs alentours, offrant un service de proximité et une connaissance fine du territoire.</p>
-          <div class="cta-row">
-            <button class="btn-primary" onclick="showPage('prestations')">Voir toutes nos prestations →</button>
-            <button class="btn-secondary" onclick="openChat()">💬 Poser une question</button>
-          </div>
+      <div class="container">
+        <div class="section-head">
+          <h2>Nos domaines d'intervention</h2>
+          <p>Des solutions adaptées aux particuliers et professionnels, réalisées avec exigence.</p>
         </div>
-        <div class="about-box">
-          <h3 style="font-size:19px; font-weight:800; color:var(--dark); margin-bottom:6px;">En un coup d'œil</h3>
-          <p style="font-size:14px; color:#64748b; margin-bottom:20px;">Nos principaux domaines d'accompagnement :</p>
+        <div class="cards-grid">
           
-            <div class="speciality-pill">
-              <div>✓ Entretien espace vert</div>
-              <span>Verdure toujours parfaite</span>
+            <div class="card">
+              <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=800&q=80" alt="Entretien espace vert" class="card-img">
+              <div class="card-body">
+                <span class="pill">Verdure toujours soignée</span>
+                <h3>Entretien espace vert</h3>
+                <p>Nous assurons une coupe précise, un désherbage efficace et un arrosage adapté pour que votre jardin reste toujours impeccable. Nos interventions régulières vous libèrent du temps tout en préservant la santé de vos plantes. Vous profitez d’un cadre verdoyant sans effort.</p>
+                <button class="card-link" onclick="showPage('contact')">Demander un devis →</button>
+              </div>
             </div>
           
-            <div class="speciality-pill">
-              <div>✓ Création de jardin</div>
-              <span>Design personnalisé</span>
+            <div class="card">
+              <img src="https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?auto=format&fit=crop&w=800&q=80" alt="Création de jardin" class="card-img">
+              <div class="card-body">
+                <span class="pill">Design personnalisé</span>
+                <h3>Création de jardin</h3>
+                <p>Nous concevons des aménagements sur mesure, en harmonisant les plantes, le sol et les éléments décoratifs. Chaque création reflète votre style de vie et optimise l’usage de l’espace disponible. Le résultat est un jardin unique qui invite à la détente et à la convivialité.</p>
+                <button class="card-link" onclick="showPage('contact')">Demander un devis →</button>
+              </div>
             </div>
           
-            <div class="speciality-pill">
-              <div>✓ Travaux extérieur</div>
-              <span>Solutions complètes</span>
+            <div class="card">
+              <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=80" alt="Travaux extérieur" class="card-img">
+              <div class="card-body">
+                <span class="pill">Durabilité et esthétique</span>
+                <h3>Travaux extérieur</h3>
+                <p>Nous réalisons des installations robustes comme des allées, terrasses et clôtures, en respectant les normes de sécurité et d’esthétisme. Nos équipes utilisent des matériaux durables pour garantir la longévité des ouvrages. Vous bénéficiez d’un extérieur fonctionnel et élégant, prêt à accueillir vos projets.</p>
+                <button class="card-link" onclick="showPage('contact')">Demander un devis →</button>
+              </div>
             </div>
           
-          <div style="margin-top:18px; padding-top:16px; border-top:1px solid #cbd5e1; font-size:13.5px; color:#334155;">
-            <strong>📍 Secteur :</strong> 2 Chemin de Chardonneret<br>
-            <strong>🕒 Horaires :</strong> Lundi au Vendredi 8h - 18h
-          </div>
         </div>
       </div>
     </section>
@@ -191,17 +190,17 @@
       <div class="container">
         <div class="section-head">
           <h2>Nos Prestations Détaillées</h2>
-          <p>Basés au 2 Chemin de Chardonneret, nous intervenons dans les communes environnantes et leurs alentours, offrant un service de proximité et une connaissance fine du territoire.</p>
+          <p>Basés au 2 Chemin de Chardonneret, nous intervenons dans les communes voisines et leurs alentours, offrant un service de proximité et une connaissance fine du terrain local.</p>
         </div>
         <div class="cards-grid">
           
             <div class="card">
               <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=800&q=80" alt="Entretien espace vert" class="card-img">
               <div class="card-body">
-                <span class="pill">Verdure toujours parfaite</span>
+                <span class="pill">Verdure toujours soignée</span>
                 <h3>Entretien espace vert</h3>
-                <p>Nos équipes interviennent régulièrement pour garder votre jardin impeccable. Nous taillons, fertilisons et assurons le nettoyage avec rigueur. Vous profitez d’un espace toujours verdoyant sans lever le petit doigt.</p>
-                <button class="btn-primary" style="width:100%;" onclick="openChatWithPrompt('Je suis intéressé par : Entretien espace vert')">💬 Demander un devis pour cette prestation</button>
+                <p>Nous assurons une coupe précise, un désherbage efficace et un arrosage adapté pour que votre jardin reste toujours impeccable. Nos interventions régulières vous libèrent du temps tout en préservant la santé de vos plantes. Vous profitez d’un cadre verdoyant sans effort.</p>
+                <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
               </div>
             </div>
           
@@ -210,18 +209,18 @@
               <div class="card-body">
                 <span class="pill">Design personnalisé</span>
                 <h3>Création de jardin</h3>
-                <p>Nous concevons des aménagements sur mesure, en accord avec vos envies et le caractère du terrain. Chaque plante est sélectionnée pour sa beauté et sa résistance. Le résultat est un lieu unique où il fait bon vivre.</p>
-                <button class="btn-primary" style="width:100%;" onclick="openChatWithPrompt('Je suis intéressé par : Création de jardin')">💬 Demander un devis pour cette prestation</button>
+                <p>Nous concevons des aménagements sur mesure, en harmonisant les plantes, le sol et les éléments décoratifs. Chaque création reflète votre style de vie et optimise l’usage de l’espace disponible. Le résultat est un jardin unique qui invite à la détente et à la convivialité.</p>
+                <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
               </div>
             </div>
           
             <div class="card">
               <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=80" alt="Travaux extérieur" class="card-img">
               <div class="card-body">
-                <span class="pill">Solutions complètes</span>
+                <span class="pill">Durabilité et esthétique</span>
                 <h3>Travaux extérieur</h3>
-                <p>Que ce soit la pose d’une terrasse, d’un muret ou d’un système d’irrigation, nous maîtrisons tous les corps de métier. Nos interventions sont planifiées pour minimiser les désagréments. Vous bénéficiez d’un extérieur fonctionnel et élégant, prêt à accueillir vos projets.</p>
-                <button class="btn-primary" style="width:100%;" onclick="openChatWithPrompt('Je suis intéressé par : Travaux extérieur')">💬 Demander un devis pour cette prestation</button>
+                <p>Nous réalisons des installations robustes comme des allées, terrasses et clôtures, en respectant les normes de sécurité et d’esthétisme. Nos équipes utilisent des matériaux durables pour garantir la longévité des ouvrages. Vous bénéficiez d’un extérieur fonctionnel et élégant, prêt à accueillir vos projets.</p>
+                <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
               </div>
             </div>
           
@@ -265,7 +264,7 @@
           <p style="color:#475569; font-size:15px; max-width:640px; margin:0 auto 20px;">
             Afin de garantir une transparence totale, nous n'affichons aucun avis fictif sur cette maquette. Lors de la mise en ligne de votre site définitif, cet espace sera directement connecté à votre <strong>fiche Google Business Profile</strong> pour afficher automatiquement vos véritables retours clients.
           </p>
-          <button class="btn-primary" onclick="openChatWithPrompt('Je souhaite demander un devis gratuit')">💬 Échanger avec notre assistant</button>
+          <button class="btn-primary" onclick="showPage('contact')">Demander un devis à Le Belle arbre</button>
         </div>
       </div>
     </section>
@@ -276,13 +275,13 @@
       <div class="container">
         <div class="section-head">
           <h2>Contactez Le Belle arbre</h2>
-          <p>Un renseignement, un rendez-vous ou un devis ? Notre assistant intelligent vous répond 24h/24 ou vous pouvez nous appeler directement.</p>
+          <p>Réponse rapide sous 24h ouvrées pour toute demande de renseignement ou de devis.</p>
         </div>
         <div class="contact-grid">
           <div class="info-box">
             <div>
               <h3 style="font-size:22px; margin-bottom:24px;">Nos Coordonnées</h3>
-              <div class="info-item"><small>Téléphone direct</small><strong>33680943985</strong></div>
+              <div class="info-item"><small>Téléphone</small><strong>33680943985</strong></div>
               <div class="info-item"><small>E-mail</small><strong>jeremy.bourgeais@gmail.com</strong></div>
               <div class="info-item"><small>Adresse & Secteur</small><strong>2 Chemin de Chardonneret</strong></div>
               <div class="info-item"><small>Horaires</small><strong>Lundi au Vendredi 8h - 18h</strong></div>
@@ -291,17 +290,15 @@
               Devis gratuit et sans engagement.
             </div>
           </div>
-          <div class="ai-contact-card">
-            <span class="pill" style="background:#fff;">🤖 Assistant IA 24h/24 • Réponse immédiate</span>
-            <h3 style="font-size:24px; font-weight:800; color:var(--dark); margin-bottom:12px;">Plus rapide qu'un formulaire classique</h3>
-            <p style="color:#475569; font-size:15px;">Notre assistant virtuel connaît nos prestations, nos horaires et notre secteur. Il répond instantanément à vos questions et transmet directement votre demande à l'équipe de <strong>Le Belle arbre</strong>.</p>
-            <ul class="ai-benefits">
-              <li>✅ Réponses détaillées sur nos prestations et tarifs</li>
-              <li>✅ Prise de rendez-vous ou demande de devis en 1 minute</li>
-              <li>✅ Demande de rappel téléphonique selon vos disponibilités</li>
-            </ul>
-            <button class="btn-primary" style="width:100%;" onclick="openChatWithPrompt('Je souhaite un devis ou un rendez-vous')">💬 Démarrer la discussion maintenant</button>
-          </div>
+          <form onsubmit="event.preventDefault(); alert('Merci ! Votre demande a bien été transmise à Le Belle arbre.');">
+            <div class="form-group"><label>Votre nom complet</label><input type="text" placeholder="Jean Dupont" required></div>
+            <div class="form-group"><label>Téléphone ou E-mail</label><input type="text" placeholder="06 12 34 56 78" required></div>
+            <div class="form-group"><label>Prestation souhaitée</label>
+              <select><option>Entretien espace vert</option><option>Création de jardin</option><option>Travaux extérieur</option></select>
+            </div>
+            <div class="form-group"><label>Votre message</label><textarea rows="4" placeholder="Décrivez brièvement votre besoin..."></textarea></div>
+            <button type="submit" class="btn-primary" style="width:100%;">Envoyer ma demande</button>
+          </form>
         </div>
       </div>
     </section>
@@ -337,7 +334,7 @@
   </footer>
 
   <script>
-    const KB = {"entreprise":"Le Belle arbre","activite":"Paysagiste","telephone":"33680943985","email":"jeremy.bourgeais@gmail.com","adresse":"2 Chemin de Chardonneret","horaires":"Lundi au Vendredi 8h - 18h","accroche":"On embelli vos extérieurs","services":["Entretien espace vert : Nos équipes interviennent régulièrement pour garder votre jardin impeccable. Nous taillons, fertilisons et assurons le nettoyage avec rigueur. Vous profitez d’un espace toujours verdoyant sans lever le petit doigt.","Création de jardin : Nous concevons des aménagements sur mesure, en accord avec vos envies et le caractère du terrain. Chaque plante est sélectionnée pour sa beauté et sa résistance. Le résultat est un lieu unique où il fait bon vivre.","Travaux extérieur : Que ce soit la pose d’une terrasse, d’un muret ou d’un système d’irrigation, nous maîtrisons tous les corps de métier. Nos interventions sont planifiées pour minimiser les désagréments. Vous bénéficiez d’un extérieur fonctionnel et élégant, prêt à accueillir vos projets."]};
+    const KB = {"entreprise":"Le Belle arbre","activite":"Paysagiste","telephone":"33680943985","email":"jeremy.bourgeais@gmail.com","adresse":"2 Chemin de Chardonneret","horaires":"Lundi au Vendredi 8h - 18h","accroche":"On embelli vos extérieurs","services":["Entretien espace vert : Nous assurons une coupe précise, un désherbage efficace et un arrosage adapté pour que votre jardin reste toujours impeccable. Nos interventions régulières vous libèrent du temps tout en préservant la santé de vos plantes. Vous profitez d’un cadre verdoyant sans effort.","Création de jardin : Nous concevons des aménagements sur mesure, en harmonisant les plantes, le sol et les éléments décoratifs. Chaque création reflète votre style de vie et optimise l’usage de l’espace disponible. Le résultat est un jardin unique qui invite à la détente et à la convivialité.","Travaux extérieur : Nous réalisons des installations robustes comme des allées, terrasses et clôtures, en respectant les normes de sécurité et d’esthétisme. Nos équipes utilisent des matériaux durables pour garantir la longévité des ouvrages. Vous bénéficiez d’un extérieur fonctionnel et élégant, prêt à accueillir vos projets."]};
     const API_KEY = ["gsk_", "VQNYfiOJQTAxRUisuktzWGdyb3", "FYll1FTRSGSXLS49PSpm647sAa"].join("");
     const WEBHOOK_URL = "https://signal-soa-terrorism-contributors.trycloudflare.com/webhook/demande-chatbot";
 
@@ -372,15 +369,8 @@ RÈGLES STRICTES :
       document.getElementById('btn-' + id).classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    function openChat() {
-      document.getElementById('chatBox').classList.add('open');
-    }
     function toggleChat() {
       document.getElementById('chatBox').classList.toggle('open');
-    }
-    function openChatWithPrompt(promptText) {
-      openChat();
-      askBot(promptText);
     }
     function appendMsg(text, sender, id = null) {
       const box = document.getElementById('chatMessages');
