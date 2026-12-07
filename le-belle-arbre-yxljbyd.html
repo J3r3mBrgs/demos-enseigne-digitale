@@ -50,11 +50,10 @@
     .section-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
     .section-head h2 { font-size: 32px; font-weight: 800; color: var(--dark); margin-bottom: 12px; }
     .section-head p { color: #64748b; font-size: 16px; }
-    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
     .about-tag { display: inline-block; text-transform: uppercase; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: var(--primary); margin-bottom: 10px; }
     .about-box { background: var(--soft); border: 1px solid #e2e8f0; border-radius: 24px; padding: 32px; }
-    .speciality-pill { display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 14px 18px; border-radius: 14px; border: 1px solid #e2e8f0; margin-bottom: 12px; font-weight: 700; color: var(--dark); font-size: 15px; }
-    .speciality-pill span { color: var(--primary); font-size: 13px; font-weight: 600; }
+    .info-pill { background: #fff; padding: 14px 18px; border-radius: 14px; border: 1px solid #e2e8f0; margin-bottom: 12px; font-size: 14.5px; color: #334155; }
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 28px; }
     .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: 0.25s; display: flex; flex-direction: column; }
     .card:hover { transform: translateY(-5px); box-shadow: 0 20px 35px rgba(0,0,0,0.08); }
@@ -119,8 +118,8 @@
       <div class="container hero-grid">
         <div>
           <div class="badge">● Paysagiste • Assistant IA actif</div>
-          <h1>Un jardin à votre image à Chardonneret</h1>
-          <p>Nous transformons vos espaces extérieurs en véritables havres de paix. Notre équipe allie créativité et savoir‑faire pour répondre à vos envies, du plus simple au plus ambitieux.</p>
+          <h1>Un extérieur qui vous ressemble à Chardonneret</h1>
+          <p>Nous prenons soin de vos espaces verts avec passion et professionnalisme. Chaque projet est une promesse de sérénité et de beauté durable.</p>
           <div class="cta-row">
             <button class="btn-primary" onclick="openChatWithPrompt('Je souhaite demander un devis gratuit')">💬 Demander un devis via l'IA</button>
             <button class="btn-secondary" onclick="showPage('prestations')">Découvrir nos prestations</button>
@@ -140,8 +139,8 @@
 
     <section class="stats-band">
       <div class="container stats-grid">
-        <div class="stat-item">✓ +15 ans d'expertise paysagère</div>
-        <div class="stat-item">⚡ Devis gratuit sous 48h</div>
+        <div class="stat-item">✓ +15 ans d'expérience en aménagement paysager</div>
+        <div class="stat-item">⚡ Devis gratuit sous 24 h</div>
         <div class="stat-item">🤖 Assistant client 24h/24</div>
       </div>
     </section>
@@ -152,35 +151,17 @@
           <span class="about-tag">Présentation de l'entreprise</span>
           <h2 style="font-size:32px; font-weight:800; color:var(--dark); margin-bottom:16px; line-height:1.2;">Votre partenaire de confiance en paysagiste</h2>
           <p style="color:#475569; font-size:16px; margin-bottom:16px;">Le Belle arbre accompagne au quotidien les particuliers et professionnels autour de 2 Chemin de Chardonneret pour tous leurs besoins en paysagiste. Notre priorité : allier écoute, conseil personnalisé et prestations soignées afin de vous offrir un résultat à la hauteur de vos attentes.</p>
-          <p style="color:#475569; font-size:15px; margin-bottom:28px;">Basés au 2 Chemin de Chardonneret, nous intervenons dans les environs immédiats ainsi que dans les communes voisines, offrant un service de proximité et une connaissance fine du terrain local.</p>
+          <p style="color:#475569; font-size:15px; margin-bottom:28px;">Basés au 2 Chemin de Chardonneret, nous intervenons dans les communes alentours, offrant à chaque voisin un service de proximité et une expertise locale reconnue.</p>
           <div class="cta-row">
-            <button class="btn-primary" onclick="showPage('prestations')">Voir toutes nos prestations →</button>
+            <button class="btn-primary" onclick="showPage('prestations')">Découvrir nos prestations →</button>
             <button class="btn-secondary" onclick="openChat()">💬 Poser une question</button>
           </div>
         </div>
         <div class="about-box">
-          <h3 style="font-size:19px; font-weight:800; color:var(--dark); margin-bottom:6px;">En un coup d'œil</h3>
-          <p style="font-size:14px; color:#64748b; margin-bottom:20px;">Nos principaux domaines d'accompagnement :</p>
-          
-            <div class="speciality-pill">
-              <div>✓ Entretien espace vert</div>
-              <span>Verdure toujours impeccable</span>
-            </div>
-          
-            <div class="speciality-pill">
-              <div>✓ Création de jardin</div>
-              <span>Design sur‑mesure</span>
-            </div>
-          
-            <div class="speciality-pill">
-              <div>✓ Travaux extérieur</div>
-              <span>Réalisation clé en main</span>
-            </div>
-          
-          <div style="margin-top:18px; padding-top:16px; border-top:1px solid #cbd5e1; font-size:13.5px; color:#334155;">
-            <strong>📍 Secteur :</strong> 2 Chemin de Chardonneret<br>
-            <strong>🕒 Horaires :</strong> Lundi au Vendredi 8h - 18h
-          </div>
+          <h3 style="font-size:19px; font-weight:800; color:var(--dark); margin-bottom:16px;">Infos pratiques</h3>
+          <div class="info-pill"><strong>📍 Localisation & Secteur :</strong><br>2 Chemin de Chardonneret</div>
+          <div class="info-pill"><strong>🕒 Horaires d'ouverture :</strong><br>Lundi au Vendredi 8h - 18h</div>
+          <div class="info-pill" style="margin-bottom:0;"><strong>📞 Ligne directe :</strong><br>33680943985</div>
         </div>
       </div>
     </section>
@@ -191,16 +172,16 @@
       <div class="container">
         <div class="section-head">
           <h2>Nos Prestations Détaillées</h2>
-          <p>Basés au 2 Chemin de Chardonneret, nous intervenons dans les environs immédiats ainsi que dans les communes voisines, offrant un service de proximité et une connaissance fine du terrain local.</p>
+          <p>Basés au 2 Chemin de Chardonneret, nous intervenons dans les communes alentours, offrant à chaque voisin un service de proximité et une expertise locale reconnue.</p>
         </div>
         <div class="cards-grid">
           
             <div class="card">
               <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=800&q=80" alt="Entretien espace vert" class="card-img">
               <div class="card-body">
-                <span class="pill">Verdure toujours impeccable</span>
+                <span class="pill">Verdure toujours parfaite</span>
                 <h3>Entretien espace vert</h3>
-                <p>Nous assurons un suivi régulier de vos pelouses, massifs et arbustes. Chaque intervention est planifiée pour préserver la santé du végétal et l’esthétique du lieu. Vous profitez d’un cadre verdoyant sans effort.</p>
+                <p>Nos équipes interviennent régulièrement pour garder vos pelouses, massifs et haies impeccables. Nous utilisons des techniques respectueuses de l'environnement pour un résultat sain et esthétique. Vous profitez d'un cadre toujours verdoyant sans effort.</p>
                 <button class="btn-primary" style="width:100%;" onclick="openChatWithPrompt('Je suis intéressé par : Entretien espace vert')">💬 Demander un devis pour cette prestation</button>
               </div>
             </div>
@@ -208,9 +189,9 @@
             <div class="card">
               <img src="https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?auto=format&fit=crop&w=800&q=80" alt="Création de jardin" class="card-img">
               <div class="card-body">
-                <span class="pill">Design sur‑mesure</span>
+                <span class="pill">Design personnalisé</span>
                 <h3>Création de jardin</h3>
-                <p>Nos designers imaginent des espaces uniques, adaptés à votre mode de vie et à vos goûts. Nous sélectionnons les plantes les plus adaptées pour garantir durabilité et beauté. Le résultat est un jardin qui vous ressemble, fonctionnel et élégant.</p>
+                <p>Nous concevons des jardins sur mesure, en harmonie avec vos envies et le caractère du lieu. Chaque étape, du croquis à la plantation, est réalisée avec un souci du détail. Le résultat est un espace unique qui invite à la détente et à la convivialité.</p>
                 <button class="btn-primary" style="width:100%;" onclick="openChatWithPrompt('Je suis intéressé par : Création de jardin')">💬 Demander un devis pour cette prestation</button>
               </div>
             </div>
@@ -218,9 +199,9 @@
             <div class="card">
               <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=800&q=80" alt="Travaux extérieur" class="card-img">
               <div class="card-body">
-                <span class="pill">Réalisation clé en main</span>
+                <span class="pill">Fonctionnalité & esthétique</span>
                 <h3>Travaux extérieur</h3>
-                <p>Nous prenons en charge l’ensemble des travaux, du terrassement à l’installation d’éléments décoratifs. Chaque étape est réalisée avec des matériaux de qualité et un souci du détail. Vous bénéficiez d’un aménagement complet, clé en main.</p>
+                <p>Nous réalisons des aménagements complets : terrasses, allées, clôtures et éclairage. Nos artisans allient savoir‑faire traditionnel et solutions modernes pour une durabilité optimale. Vous bénéficiez d’un extérieur fonctionnel et élégant, prêt à accueillir vos moments de vie.</p>
                 <button class="btn-primary" style="width:100%;" onclick="openChatWithPrompt('Je suis intéressé par : Travaux extérieur')">💬 Demander un devis pour cette prestation</button>
               </div>
             </div>
@@ -337,7 +318,7 @@
   </footer>
 
   <script>
-    const KB = {"entreprise":"Le Belle arbre","activite":"Paysagiste","telephone":"33680943985","email":"jeremy.bourgeais@gmail.com","adresse":"2 Chemin de Chardonneret","horaires":"Lundi au Vendredi 8h - 18h","accroche":"On embelli vos extérieurs","services":["Entretien espace vert : Nous assurons un suivi régulier de vos pelouses, massifs et arbustes. Chaque intervention est planifiée pour préserver la santé du végétal et l’esthétique du lieu. Vous profitez d’un cadre verdoyant sans effort.","Création de jardin : Nos designers imaginent des espaces uniques, adaptés à votre mode de vie et à vos goûts. Nous sélectionnons les plantes les plus adaptées pour garantir durabilité et beauté. Le résultat est un jardin qui vous ressemble, fonctionnel et élégant.","Travaux extérieur : Nous prenons en charge l’ensemble des travaux, du terrassement à l’installation d’éléments décoratifs. Chaque étape est réalisée avec des matériaux de qualité et un souci du détail. Vous bénéficiez d’un aménagement complet, clé en main."]};
+    const KB = {"entreprise":"Le Belle arbre","activite":"Paysagiste","telephone":"33680943985","email":"jeremy.bourgeais@gmail.com","adresse":"2 Chemin de Chardonneret","horaires":"Lundi au Vendredi 8h - 18h","accroche":"On embelli vos extérieurs","services":["Entretien espace vert : Nos équipes interviennent régulièrement pour garder vos pelouses, massifs et haies impeccables. Nous utilisons des techniques respectueuses de l'environnement pour un résultat sain et esthétique. Vous profitez d'un cadre toujours verdoyant sans effort.","Création de jardin : Nous concevons des jardins sur mesure, en harmonie avec vos envies et le caractère du lieu. Chaque étape, du croquis à la plantation, est réalisée avec un souci du détail. Le résultat est un espace unique qui invite à la détente et à la convivialité.","Travaux extérieur : Nous réalisons des aménagements complets : terrasses, allées, clôtures et éclairage. Nos artisans allient savoir‑faire traditionnel et solutions modernes pour une durabilité optimale. Vous bénéficiez d’un extérieur fonctionnel et élégant, prêt à accueillir vos moments de vie."]};
     const API_KEY = ["gsk_", "VQNYfiOJQTAxRUisuktzWGdyb3", "FYll1FTRSGSXLS49PSpm647sAa"].join("");
     const WEBHOOK_URL = "https://signal-soa-terrorism-contributors.trycloudflare.com/webhook/demande-chatbot";
 
