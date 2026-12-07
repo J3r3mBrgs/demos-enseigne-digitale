@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La belle coupe — Coiffeur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary:#18181b; --dark:#09090b; --light:#fefce8; --border:#fde047; --accent:#eab308; }
+    * { box-sizing:border-box; margin:0; padding:0; font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
+    html { scroll-behavior:smooth; }
+    body { color:#1f2937; line-height:1.65; background:#fff; }
+    .preview-bar { background:#0f172a; color:#f8fafc; text-align:center; padding:10px 16px; font-size:13px; }
+    .preview-bar strong { color:#fbbf24; }
+    header { background:rgba(255,255,255,0.97); backdrop-filter:blur(10px); border-bottom:1px solid #e2e8f0; padding:16px 6%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; position:sticky; top:0; z-index:50; }
+    .brand { font-size:22px; font-weight:800; color:var(--primary); letter-spacing:-0.5px; }
+    nav { display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+    nav a { text-decoration:none; color:#334155; font-weight:600; font-size:14px; }
+    nav a:hover { color:var(--primary); }
+    .btn { display:inline-block; background:var(--primary); color:#fff; padding:13px 26px; border-radius:10px; text-decoration:none; font-weight:700; font-size:15px; box-shadow:0 8px 20px rgba(0,0,0,0.15); transition:transform 0.15s,opacity 0.2s; }
+    .btn:hover { transform:translateY(-2px); opacity:0.95; }
+    .hero { background:linear-gradient(135deg,rgba(15,23,42,0.82),rgba(15,23,42,0.62)),url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat; color:#fff; padding:120px 6% 100px; text-align:center; }
+    .badge { display:inline-block; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.32); backdrop-filter:blur(6px); padding:8px 20px; border-radius:50px; font-size:13px; font-weight:600; margin-bottom:22px; }
+    .hero h1 { font-size:clamp(34px,4.8vw,56px); font-weight:800; line-height:1.14; max-width:860px; margin:0 auto 20px; letter-spacing:-1px; }
+    .hero p { max-width:660px; margin:0 auto 36px; font-size:18px; color:#f1f5f9; }
+    .hero-btns { display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+    .btn-white { background:#fff; color:#0f172a; }
+    .trust-strip { background:var(--dark); color:#fff; padding:22px 6%; display:flex; justify-content:center; gap:42px; flex-wrap:wrap; font-size:14px; font-weight:600; }
+    .trust-strip span { display:flex; align-items:center; gap:8px; }
+    .section { padding:84px 6%; max-width:1140px; margin:0 auto; }
+    .section-head { text-align:center; max-width:660px; margin:0 auto 52px; }
+    .tag { text-transform:uppercase; font-size:12px; font-weight:800; letter-spacing:1.5px; color:var(--primary); margin-bottom:8px; }
+    .section-title { font-size:34px; font-weight:800; color:#0f172a; letter-spacing:-0.6px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:28px; }
+    .card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:32px; box-shadow:0 10px 30px rgba(15,23,42,0.05); transition:transform 0.2s,box-shadow 0.2s; }
+    .card:hover { transform:translateY(-5px); box-shadow:0 16px 36px rgba(15,23,42,0.09); }
+    .card-icon { width:56px; height:56px; background:var(--light); border:1px solid var(--border); border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:28px; margin-bottom:20px; }
+    .card h3 { font-size:20px; font-weight:700; margin-bottom:12px; color:#0f172a; }
+    .card p { color:#475569; font-size:15px; }
+    .atouts-band { background:#f8fafc; border-top:1px solid #e2e8f0; border-bottom:1px solid #e2e8f0; }
+    .atout-item { display:flex; gap:16px; align-items:flex-start; background:#fff; padding:26px; border-radius:14px; border:1px solid #e2e8f0; box-shadow:0 4px 14px rgba(15,23,42,0.03); }
+    .atout-icon { font-size:24px; background:var(--light); padding:10px; border-radius:10px; }
+    .atout-item strong { display:block; font-size:17px; color:#0f172a; margin-bottom:4px; }
+    .atout-item p { font-size:14px; color:#475569; }
+    .google-placeholder { background:var(--light); border:2px dashed var(--border); border-radius:22px; padding:40px 28px; text-align:center; max-width:820px; margin:0 auto; }
+    .google-badge { display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--border); padding:6px 14px; border-radius:999px; font-size:13px; font-weight:700; color:var(--primary); margin-bottom:14px; }
+    .contact-box { background:linear-gradient(135deg,var(--dark),var(--primary)); color:#fff; border-radius:20px; padding:48px; display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:36px; align-items:center; }
+    .contact-box h2 { font-size:28px; margin-bottom:18px; }
+    .contact-box p { margin-bottom:10px; color:#e2e8f0; font-size:15px; }
+    .cta-card { background:#fff; color:#0f172a; padding:32px; border-radius:16px; text-align:center; }
+    footer { background:#0f172a; color:#94a3b8; text-align:center; padding:36px 6%; font-size:14px; }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">✨ Maquette <strong>Pack Essentiel</strong> conçue sur-mesure pour <strong>La belle coupe</strong> par <strong>L'Enseigne Digitale</strong></div>
+  <header>
+    <div class="brand">La belle coupe</div>
+    <nav>
+      <a href="#prestations">Prestations</a>
+      <a href="#engagements">Engagements</a>
+      <a href="#avis">Avis Google</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:0680943985" class="btn">📞 06 80 94 39 85</a>
+    </nav>
+  </header>
+  <section class="hero">
+    <div class="badge">Coiffeur • Houdan</div>
+    <h1>Sublimez votre style chez La belle coupe</h1>
+    <p>Chez La belle coupe, chaque visite devient une expérience unique où votre beauté est sublimée avec expertise et douceur.</p>
+    <div class="hero-btns">
+      <a href="tel:0680943985" class="btn btn-white">📞 Appeler maintenant</a>
+      <a href="#prestations" class="btn">Découvrir nos prestations</a>
+    </div>
+  </section>
+  <div class="trust-strip">
+    <span>✅ Devis gratuit & sans engagement</span>
+    <span>📍 Intervention sur Houdan</span>
+    <span>⭐ Savoir-faire local & réactivité</span>
+  </div>
+  <section id="prestations" class="section">
+    <div class="section-head"><div class="tag">Savoir-faire</div><h2 class="section-title">Nos Prestations & Spécialités</h2></div>
+    <div class="grid-3"><div class="card"><div class="card-icon">✂️</div><h3>Coupe Femme</h3><p>Une coupe précise qui met en valeur chaque trait de votre visage. Nos stylistes utilisent les dernières tendances pour un résultat élégant et durable.</p></div><div class="card"><div class="card-icon">✂️</div><h3>Coupe Homme</h3><p>Un style contemporain qui allie modernité et personnalité. Nous sculptons votre chevelure pour un look qui reflète votre assurance.</p></div><div class="card"><div class="card-icon">✂️</div><h3>Coupe Enfant</h3><p>Une coupe douce et ludique adaptée aux plus jeunes. Nous assurons confort et satisfaction pour que chaque enfant reparte souriant.</p></div></div>
+  </section>
+  <section id="engagements" class="atouts-band">
+    <div class="section">
+      <div class="section-head"><div class="tag">Nos Engagements</div><h2 class="section-title">L'exigence au service de vos projets</h2></div>
+      <div class="grid-3"><div class="atout-item"><span class="atout-icon">⭐</span><div><strong>Qualité Premium</strong><p>Nous n'utilisons que des produits haut de gamme pour garantir brillance et santé à vos cheveux.</p></div></div><div class="atout-item"><span class="atout-icon">🤝</span><div><strong>Accueil chaleureux</strong><p>Notre salon vous accueille dans une ambiance cosy où chaque client est traité comme un VIP.</p></div></div><div class="atout-item"><span class="atout-icon">🚀</span><div><strong>Techniques modernes</strong><p>Nos coiffeurs sont formés aux dernières techniques de coupe et de coloration pour des résultats exceptionnels.</p></div></div></div>
+    </div>
+  </section>
+  <section id="avis" class="section">
+    <div class="section-head"><div class="tag">Réputation & Confiance</div><h2 class="section-title">Vos avis clients vérifiés</h2></div>
+    <div class="google-placeholder">
+      <div class="google-badge">⭐ Emplacement réservé • Avis Google vérifiés</div>
+      <h3 style="font-size:22px; font-weight:800; color:#0f172a; margin-bottom:10px;">Vos vrais avis clients s'afficheront ici</h3>
+      <p style="color:#475569; font-size:15px; max-width:640px; margin:0 auto;">
+        Afin de garantir une transparence totale, nous n'affichons aucun avis fictif sur cette maquette. Lors de la mise en ligne de votre site définitif, cet espace sera directement connecté à votre <strong>fiche Google Business Profile</strong> pour afficher automatiquement vos véritables retours clients.
+      </p>
+      <div style="margin-top:20px;"><a href="tel:0680943985" class="btn">📞 Contacter La belle coupe</a></div>
+    </div>
+  </section>
+  <section id="contact" class="section" style="padding-top:0;">
+    <div class="contact-box">
+      <div>
+        <h2>Infos Pratiques & Horaires</h2>
+        <p><strong>📍 Secteur d'intervention :</strong> Houdan</p>
+        <p><strong>📞 Téléphone direct :</strong> 06 80 94 39 85</p>
+        <p><strong>🕒 Horaires :</strong><br>Lundi au Vendredi 9h - 18h</p>
+      </div>
+      <div class="cta-card">
+        <h3 style="font-size:22px;margin-bottom:10px;">Un projet ou un devis ?</h3>
+        <p style="color:#475569;margin-bottom:22px;">Échangeons directement par téléphone pour étudier votre besoin.</p>
+        <a href="tel:0680943985" class="btn" style="width:100%;">📞 06 80 94 39 85</a>
+      </div>
+    </div>
+  </section>
+  <footer><p>© 2026 <strong>La belle coupe</strong> — Proposition sur-mesure réalisée par <strong>L'Enseigne Digitale</strong></p></footer>
+</body>
+</html>
