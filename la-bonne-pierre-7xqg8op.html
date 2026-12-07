@@ -102,8 +102,8 @@
       <div class="container hero-grid">
         <div>
           <div class="badge">● Maçon, BTP</div>
-          <h1>Votre partenaire de confiance pour chaque projet de construction</h1>
-          <p>Nous allions savoir‑faire familial et expertise locale pour vous offrir des travaux soignés, dans le respect des délais et de votre budget</p>
+          <h1>Votre chantier de confiance à Houdan, réalisé avec passion</h1>
+          <p>Nous allions savoir‑faire artisanal et respect des délais pour transformer chaque projet en une réalisation durable et esthétique, adaptée à vos attentes</p>
           <div class="cta-row">
             <button class="btn-primary" onclick="showPage('contact')">Demander un devis gratuit</button>
             <button class="btn-secondary" onclick="showPage('prestations')">Découvrir nos prestations</button>
@@ -134,7 +134,7 @@
         <div>
           <span class="about-tag">Présentation de l'entreprise</span>
           <h2 style="font-size:32px; font-weight:800; color:var(--dark); margin-bottom:16px; line-height:1.2;">Votre partenaire de confiance en maçon, btp</h2>
-          <p style="color:#475569; font-size:16px; margin-bottom:16px;">Chez La bonne pierre, nous perpétuons une tradition familiale de maçonnerie depuis plusieurs générations. Implantés à Houdan, nous connaissons les spécificités du territoire et nous nous engageons à répondre aux besoins de chaque client avec proximité. Notre approche allie rigueur artisanale et écoute attentive pour garantir des réalisations durables et esthétiques.</p>
+          <p style="color:#475569; font-size:16px; margin-bottom:16px;">Chez La bonne pierre, nous perpétuons une tradition familiale de maçonnerie, alliant expertise et minutie. Chaque chantier à Houdan bénéficie d’un accompagnement personnalisé, du premier devis jusqu’à la livraison finale. Nous nous engageons à valoriser votre habitat avec des matériaux de qualité et un service de proximité.</p>
           <p style="color:#475569; font-size:15px; margin-bottom:28px;">Basés à Houdan, nous intervenons rapidement sur tout le secteur et les communes environnantes.</p>
           <div class="cta-row">
             <button class="btn-primary" onclick="showPage('prestations')">Voir toutes nos prestations →</button>
@@ -147,12 +147,12 @@
           
             <div class="speciality-pill">
               <div>✓ Construction</div>
-              <span>Structure solide</span>
+              <span>Structures solides et durables</span>
             </div>
           
             <div class="speciality-pill">
               <div>✓ Rénovation</div>
-              <span>Renouveau maîtrisé</span>
+              <span>Restauration de votre patrimoine</span>
             </div>
           
             <div class="speciality-pill">
@@ -181,9 +181,9 @@
             <div class="card">
               <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80" alt="Construction" class="card-img">
               <div class="card-body">
-                <span class="pill">Structure solide</span>
+                <span class="pill">Structures solides et durables</span>
                 <h3>Construction</h3>
-                <p>Nous réalisons vos projets de construction neuve en respectant les normes et vos exigences esthétiques. Chaque étape est planifiée avec précision pour assurer durabilité et qualité.</p>
+                <p>Nous réalisons vos projets de construction neuve en respectant les normes les plus strictes. Chaque étape est pilotée avec rigueur pour garantir une finition impeccable.</p>
                 <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
               </div>
             </div>
@@ -191,9 +191,9 @@
             <div class="card">
               <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80" alt="Rénovation" class="card-img">
               <div class="card-body">
-                <span class="pill">Renouveau maîtrisé</span>
+                <span class="pill">Restauration de votre patrimoine</span>
                 <h3>Rénovation</h3>
-                <p>Nous intervenons sur vos bâtiments existants pour moderniser, réparer ou agrandir, tout en préservant le caractère original. Notre équipe travaille avec soin pour minimiser les désagréments.</p>
+                <p>Notre équipe rénove vos espaces anciens en préservant leur caractère tout en intégrant le confort moderne. Vous retrouvez un intérieur revitalisé, prêt à accueillir de nouveaux moments.</p>
                 <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
               </div>
             </div>
@@ -203,7 +203,7 @@
               <div class="card-body">
                 <span class="pill">Design sur‑mesure</span>
                 <h3>Création</h3>
-                <p>Nous concevons des aménagements uniques, alliant fonctionnalité et esthétique, adaptés à vos envies. Un suivi personnalisé vous accompagne du concept à la réalisation.</p>
+                <p>Nous concevons des aménagements uniques, adaptés à vos envies et à votre environnement. Chaque création reflète votre identité tout en respectant les exigences techniques.</p>
                 <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
               </div>
             </div>
@@ -274,15 +274,26 @@
               Devis gratuit et sans engagement.
             </div>
           </div>
-          <form onsubmit="event.preventDefault(); alert('Merci ! Votre demande a bien été transmise à La bonne pierre.');">
-            <div class="form-group"><label>Votre nom complet</label><input type="text" placeholder="Jean Dupont" required></div>
-            <div class="form-group"><label>Téléphone ou E-mail</label><input type="text" placeholder="06 12 34 56 78" required></div>
-            <div class="form-group"><label>Prestation souhaitée</label>
-              <select><option>Construction</option><option>Rénovation</option><option>Création</option></select>
-            </div>
-            <div class="form-group"><label>Votre message</label><textarea rows="4" placeholder="Décrivez brièvement votre besoin..."></textarea></div>
-            <button type="submit" class="btn-primary" style="width:100%;">Envoyer ma demande</button>
-          </form>
+          <form id="contactForm" onsubmit="submitContactForm(event)">
+  <div style="margin-bottom:14px;">
+    <label style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Nom complet *</label>
+    <input type="text" id="f-nom" required placeholder="Ex : Jean Dupont" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:10px; font-family:inherit;">
+  </div>
+  <div style="margin-bottom:14px;">
+    <label style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Téléphone ou E-mail *</label>
+    <input type="text" id="f-contact" required placeholder="Ex : 06 12 34 56 78 ou jean@mail.fr" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:10px; font-family:inherit;">
+  </div>
+  <div style="margin-bottom:14px;">
+    <label style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Prestation ou besoin souhaité *</label>
+    <textarea id="f-besoin" rows="3" required placeholder="Décrivez brièvement votre demande..." style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:10px; font-family:inherit;"></textarea>
+  </div>
+  <div style="margin-bottom:18px;">
+    <label style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Disponibilités / Urgence</label>
+    <input type="text" id="f-dispo" placeholder="Ex : En semaine après 17h, ou urgent" style="width:100%; padding:12px; border:1px solid #cbd5e1; border-radius:10px; font-family:inherit;">
+  </div>
+  <button type="submit" id="f-submit-btn" class="btn-primary" style="width:100%;">📩 Envoyer ma demande</button>
+  <div id="f-feedback" style="display:none; margin-top:14px; padding:12px 16px; border-radius:10px; font-size:14px; font-weight:600;"></div>
+</form>
         </div>
       </div>
     </section>
@@ -300,6 +311,53 @@
       document.getElementById('btn-' + id).classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    const WEBHOOK_URL = "https://aid-scheme-hearings-trunk.trycloudflare.com";
+
+async function submitContactForm(event) {
+  event.preventDefault();
+  const btn = document.getElementById('f-submit-btn');
+  const feedback = document.getElementById('f-feedback');
+
+  const payload = {
+    date: new Date().toLocaleString('fr-FR'),
+    entreprise: "La bonne pierre",
+    emailEntreprise: "jeremy.bourgeais@gmail.com",
+    type: "Formulaire Web (Devis / Contact)",
+    client: document.getElementById('f-nom').value.trim(),
+    contact: document.getElementById('f-contact').value.trim(),
+    besoin: document.getElementById('f-besoin').value.trim(),
+    disponibilites: document.getElementById('f-dispo').value.trim() || "Non précisé"
+  };
+
+  btn.disabled = true;
+  btn.textContent = "Envoi en cours...";
+
+  try {
+    const res = await fetch(WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    if (res.ok) {
+      feedback.style.display = "block";
+      feedback.style.background = "#dcfce7";
+      feedback.style.color = "#166534";
+      feedback.textContent = "✅ Votre demande a bien été envoyée à " + payload.entreprise + " ! Nous vous recontacterons très rapidement.";
+      document.getElementById('contactForm').reset();
+    } else {
+      throw new Error("Erreur serveur");
+    }
+  } catch (err) {
+    feedback.style.display = "block";
+    feedback.style.background = "#fee2e2";
+    feedback.style.color = "#991b1b";
+    feedback.textContent = "❌ Une erreur est survenue lors de l'envoi. Vous pouvez nous joindre directement au " + "33680943985" + ".";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "📩 Envoyer ma demande";
+  }
+}
   </script>
 </body>
 </html>
