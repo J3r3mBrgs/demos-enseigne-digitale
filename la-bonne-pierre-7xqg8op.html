@@ -42,7 +42,6 @@
     .hero-img-wrap { position: relative; }
     .hero-img { width: 100%; height: 420px; object-fit: cover; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.18); }
     .floating-card { position: absolute; bottom: -20px; left: -20px; background: #fff; padding: 16px 20px; border-radius: 16px; box-shadow: 0 15px 30px rgba(0,0,0,0.12); border: 1px solid #f1f5f9; display: flex; align-items: center; gap: 12px; }
-    .floating-stars { color: #f59e0b; font-size: 16px; letter-spacing: 2px; }
     .stats-band { background: var(--dark); color: #fff; padding: 36px 0; }
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: center; }
     .stat-item { padding: 12px; border-right: 1px solid rgba(255,255,255,0.12); font-weight: 700; font-size: 17px; }
@@ -51,17 +50,24 @@
     .section-head { text-align: center; max-width: 680px; margin: 0 auto 48px; }
     .section-head h2 { font-size: 32px; font-weight: 800; color: var(--dark); margin-bottom: 12px; }
     .section-head p { color: #64748b; font-size: 16px; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+    .about-tag { display: inline-block; text-transform: uppercase; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; color: var(--primary); margin-bottom: 10px; }
+    .about-box { background: var(--soft); border: 1px solid #e2e8f0; border-radius: 24px; padding: 32px; }
+    .speciality-pill { display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 14px 18px; border-radius: 14px; border: 1px solid #e2e8f0; margin-bottom: 12px; font-weight: 700; color: var(--dark); font-size: 15px; }
+    .speciality-pill span { color: var(--primary); font-size: 13px; font-weight: 600; }
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 28px; }
     .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.03); transition: 0.25s; display: flex; flex-direction: column; }
     .card:hover { transform: translateY(-5px); box-shadow: 0 20px 35px rgba(0,0,0,0.08); }
-    .card-img { width: 100%; height: 200px; object-fit: cover; }
+    .card-img { width: 100%; height: 210px; object-fit: cover; }
     .card-body { padding: 26px; flex: 1; display: flex; flex-direction: column; }
     .pill { display: inline-block; align-self: flex-start; background: var(--soft); color: var(--primary); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
     .card h3 { font-size: 20px; font-weight: 800; color: var(--dark); margin-bottom: 10px; }
     .card p { color: #475569; font-size: 15px; margin-bottom: 20px; flex: 1; }
-    .card-link { color: var(--primary); font-weight: 700; font-size: 14px; background: none; border: none; cursor: pointer; text-align: left; padding: 0; }
     .reviews-bg { background: var(--soft); }
-    .review-card { background: #fff; padding: 28px; border-radius: 20px; border: 1px solid #e2e8f0; }
+    .engagement-card { background: #fff; padding: 30px; border-radius: 20px; border: 1px solid #e2e8f0; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+    .engagement-icon { width: 48px; height: 48px; border-radius: 14px; background: var(--soft); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 16px; }
+    .google-placeholder { margin-top: 48px; background: #fff; border: 2px dashed #cbd5e1; border-radius: 22px; padding: 36px 28px; text-align: center; max-width: 820px; margin-left: auto; margin-right: auto; }
+    .google-badge { display: inline-flex; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 14px; }
     .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; background: #fff; border: 1px solid #e2e8f0; border-radius: 24px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
     .info-box { background: var(--dark); color: #fff; padding: 32px; border-radius: 18px; display: flex; flex-direction: column; justify-content: space-between; }
     .info-item { margin-bottom: 20px; }
@@ -71,7 +77,7 @@
     .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; font-size: 14px; }
     footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 32px 24px; font-size: 14px; }
     @media (max-width: 860px) {
-      .hero-grid, .contact-grid, .stats-grid { grid-template-columns: 1fr; }
+      .hero-grid, .about-grid, .contact-grid, .stats-grid { grid-template-columns: 1fr; }
       .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); }
       .floating-card { position: static; margin-top: 16px; }
     }
@@ -97,7 +103,7 @@
         <div>
           <div class="badge">● Maçon, BTP</div>
           <h1>Votre projet de construction ou rénovation réalisé avec expertise à Houdan</h1>
-          <p>Forts de 10 ans d’expérience familiale, nous mettons notre savoir‑faire au service de vos travaux. Chaque chantier est suivi avec rigueur pour garantir votre satisfaction.</p>
+          <p>Forts de 10 ans de savoir‑faire transmis de père en fils, nous mettons notre rigueur au service de vos travaux. Chaque chantier bénéficie d’un suivi personnalisé et d’une garantie de qualité.</p>
           <div class="cta-row">
             <button class="btn-primary" onclick="showPage('contact')">Demander un devis gratuit</button>
             <button class="btn-secondary" onclick="showPage('prestations')">Découvrir nos prestations</button>
@@ -107,8 +113,8 @@
           <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80" alt="La bonne pierre" class="hero-img">
           <div class="floating-card">
             <div>
-              <div class="floating-stars">★★★★★</div>
-              <strong style="font-size:14px; color:#0f172a;">4,9/5 • Clients vérifiés</strong>
+              <strong style="display:block; font-size:14px; color:#0f172a;">✓ Devis gratuit & sans engagement</strong>
+              <span style="font-size:12.5px; color:#64748b;">Intervention locale • La bonne pierre</span>
             </div>
           </div>
         </div>
@@ -124,43 +130,40 @@
     </section>
 
     <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Nos domaines d'intervention</h2>
-          <p>Des solutions adaptées aux particuliers et professionnels, réalisées avec exigence.</p>
+      <div class="container about-grid">
+        <div>
+          <span class="about-tag">Présentation de l'entreprise</span>
+          <h2 style="font-size:32px; font-weight:800; color:var(--dark); margin-bottom:16px; line-height:1.2;">Votre partenaire de confiance en maçon, btp</h2>
+          <p style="color:#475569; font-size:16px; margin-bottom:16px;">La bonne pierre accompagne au quotidien les particuliers et professionnels autour de Houdan pour tous leurs besoins en maçon, btp. Notre priorité : allier écoute, conseil personnalisé et prestations soignées afin de vous offrir un résultat à la hauteur de vos attentes.</p>
+          <p style="color:#475569; font-size:15px; margin-bottom:28px;">Basés à Houdan, nous intervenons dans toute la région du Yvelines ainsi que dans les communes voisines telles que Les Mureaux, Dreux et Saint‑Germain‑en‑Laye, offrant un service de proximité et une connaissance fine du terrain local.</p>
+          <div class="cta-row">
+            <button class="btn-primary" onclick="showPage('prestations')">Voir toutes nos prestations →</button>
+            <button class="btn-secondary" onclick="showPage('avis')">Nos engagements</button>
+          </div>
         </div>
-        <div class="cards-grid">
+        <div class="about-box">
+          <h3 style="font-size:19px; font-weight:800; color:var(--dark); margin-bottom:6px;">En un coup d'œil</h3>
+          <p style="font-size:14px; color:#64748b; margin-bottom:20px;">Nos principaux domaines d'accompagnement :</p>
           
-            <div class="card">
-              <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=800&q=80" alt="Construction" class="card-img">
-              <div class="card-body">
-                <span class="pill">Solidité et durabilité</span>
-                <h3>Construction</h3>
-                <p>Nous bâtissons vos nouvelles structures en respectant les normes les plus strictes. Chaque étape est planifiée pour minimiser les délais et les désagréments. Vous bénéficiez d’un résultat solide, durable et esthétique.</p>
-                <button class="card-link" onclick="showPage('contact')">Demander un devis →</button>
-              </div>
+            <div class="speciality-pill">
+              <div>✓ Construction</div>
+              <span>Solidité et durabilité</span>
             </div>
           
-            <div class="card">
-              <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80" alt="Rénovation" class="card-img">
-              <div class="card-body">
-                <span class="pill">Valorisation du patrimoine</span>
-                <h3>Rénovation</h3>
-                <p>Nous redonnons vie à vos espaces existants avec un souci du détail. Nos artisans interviennent rapidement tout en préservant l’intégrité de vos installations. Le résultat est un intérieur modernisé qui augmente la valeur de votre bien.</p>
-                <button class="card-link" onclick="showPage('contact')">Demander un devis →</button>
-              </div>
+            <div class="speciality-pill">
+              <div>✓ Rénovation</div>
+              <span>Valorisation du patrimoine</span>
             </div>
           
-            <div class="card">
-              <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80" alt="Création sur-mesure" class="card-img">
-              <div class="card-body">
-                <span class="pill">Personnalisation totale</span>
-                <h3>Création sur-mesure</h3>
-                <p>Nous concevons des aménagements uniques adaptés à vos besoins spécifiques. Notre approche collaborative garantit que chaque choix reflète votre style. Vous obtenez un espace fonctionnel et harmonieux, parfaitement intégré.</p>
-                <button class="card-link" onclick="showPage('contact')">Demander un devis →</button>
-              </div>
+            <div class="speciality-pill">
+              <div>✓ Création</div>
+              <span>Design personnalisé</span>
             </div>
           
+          <div style="margin-top:18px; padding-top:16px; border-top:1px solid #cbd5e1; font-size:13.5px; color:#334155;">
+            <strong>📍 Secteur :</strong> Houdan<br>
+            <strong>🕒 Horaires :</strong> Lundi au Vendredi - 9h à 18h
+          </div>
         </div>
       </div>
     </section>
@@ -171,7 +174,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Nos Prestations Détaillées</h2>
-          <p>Basés à Houdan, nous intervenons dans les communes voisines telles que Les Essarts-le-Roi, Vernouillet, Le Mesnil-Saint-Denis et leurs alentours, assurant une proximité et une réactivité optimale pour tous vos projets BTP.</p>
+          <p>Basés à Houdan, nous intervenons dans toute la région du Yvelines ainsi que dans les communes voisines telles que Les Mureaux, Dreux et Saint‑Germain‑en‑Laye, offrant un service de proximité et une connaissance fine du terrain local.</p>
         </div>
         <div class="cards-grid">
           
@@ -180,7 +183,7 @@
               <div class="card-body">
                 <span class="pill">Solidité et durabilité</span>
                 <h3>Construction</h3>
-                <p>Nous bâtissons vos nouvelles structures en respectant les normes les plus strictes. Chaque étape est planifiée pour minimiser les délais et les désagréments. Vous bénéficiez d’un résultat solide, durable et esthétique.</p>
+                <p>Nous concevons des bâtiments neufs en respectant les normes les plus strictes. Chaque étape, du terrassement à la finition, est pilotée avec précision. Vous obtenez ainsi un ouvrage solide, durable et parfaitement adapté à vos besoins.</p>
                 <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
               </div>
             </div>
@@ -190,17 +193,17 @@
               <div class="card-body">
                 <span class="pill">Valorisation du patrimoine</span>
                 <h3>Rénovation</h3>
-                <p>Nous redonnons vie à vos espaces existants avec un souci du détail. Nos artisans interviennent rapidement tout en préservant l’intégrité de vos installations. Le résultat est un intérieur modernisé qui augmente la valeur de votre bien.</p>
+                <p>Nos artisans revitalisent vos espaces en préservant le caractère de vos matériaux. Nous intervenons rapidement tout en assurant un nettoyage impeccable du site. Le résultat : un intérieur modernisé, confortable et valorisé.</p>
                 <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
               </div>
             </div>
           
             <div class="card">
-              <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80" alt="Création sur-mesure" class="card-img">
+              <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80" alt="Création" class="card-img">
               <div class="card-body">
-                <span class="pill">Personnalisation totale</span>
-                <h3>Création sur-mesure</h3>
-                <p>Nous concevons des aménagements uniques adaptés à vos besoins spécifiques. Notre approche collaborative garantit que chaque choix reflète votre style. Vous obtenez un espace fonctionnel et harmonieux, parfaitement intégré.</p>
+                <span class="pill">Design personnalisé</span>
+                <h3>Création</h3>
+                <p>Nous imaginons des aménagements sur‑mesure qui reflètent votre identité. Notre équipe associe créativité et techniques éprouvées pour concrétiser vos envies. Vous profitez d’un espace unique, fonctionnel et esthétique.</p>
                 <button class="btn-primary" style="width:100%;" onclick="showPage('contact')">Réserver cette prestation</button>
               </div>
             </div>
@@ -214,23 +217,38 @@
     <section class="section">
       <div class="container">
         <div class="section-head">
-          <h2>La satisfaction de nos clients</h2>
-          <p>Découvrez les retours d'expérience sur nos interventions locales.</p>
+          <h2>Nos Engagements Qualité</h2>
+          <p>Les valeurs qui guident chacune de nos interventions au service de votre satisfaction.</p>
         </div>
         <div class="cards-grid">
           
-            <div class="review-card">
-              <div style="color:#f59e0b; font-size:18px; margin-bottom:10px;">★★★★★</div>
-              <p style="color:#334155; font-style:italic; margin-bottom:16px;">"La bonne pierre a transformé notre vieille maison en un vrai bijou. Le chantier s’est déroulé sans accroc et les artisans ont été très à l’écoute."</p>
-              <strong style="color:var(--dark);">— Jean M.</strong>
+            <div class="engagement-card">
+              <div class="engagement-icon">📋</div>
+              <h3 style="font-size:20px; font-weight:800; color:var(--dark); margin-bottom:10px;">Transparence & Devis détaillé</h3>
+              <p style="color:#475569; font-size:15px;">Avant chaque prestation, La bonne pierre établit une proposition claire et détaillée, sans frais cachés ni mauvaise surprise. Vous savez exactement ce qui est prévu et à quel tarif.</p>
             </div>
           
-            <div class="review-card">
-              <div style="color:#f59e0b; font-size:18px; margin-bottom:10px;">★★★★★</div>
-              <p style="color:#334155; font-style:italic; margin-bottom:16px;">"Nous avons fait appel pour une extension et le résultat dépasse nos attentes. Le professionnalisme et la ponctualité de l’équipe sont remarquables."</p>
-              <strong style="color:var(--dark);">— Sophie L.</strong>
+            <div class="engagement-card">
+              <div class="engagement-icon">🛡️</div>
+              <h3 style="font-size:20px; font-weight:800; color:var(--dark); margin-bottom:10px;">Savoir-faire & Exigence qualité</h3>
+              <p style="color:#475569; font-size:15px;">En tant que spécialiste en maçon, btp, nous mettons un point d'honneur à travailler dans les règles de l'art avec des équipements et produits rigoureusement sélectionnés.</p>
             </div>
           
+            <div class="engagement-card">
+              <div class="engagement-icon">🤝</div>
+              <h3 style="font-size:20px; font-weight:800; color:var(--dark); margin-bottom:10px;">Proximité & Réactivité locale</h3>
+              <p style="color:#475569; font-size:15px;">Implantés à Houdan, nous privilégions la relation de confiance, le respect des délais annoncés et un accompagnement attentif avant, pendant et après notre intervention.</p>
+            </div>
+          
+        </div>
+
+        <div class="google-placeholder">
+          <div class="google-badge">⭐ Emplacement réservé • Avis Google vérifiés</div>
+          <h3 style="font-size:22px; font-weight:800; color:var(--dark); margin-bottom:10px;">Vos vrais avis clients s'afficheront ici</h3>
+          <p style="color:#475569; font-size:15px; max-width:640px; margin:0 auto 20px;">
+            Afin de garantir une transparence totale, nous n'affichons aucun avis fictif sur cette maquette. Lors de la mise en ligne de votre site définitif, cet espace sera directement connecté à votre <strong>fiche Google Business Profile</strong> pour afficher automatiquement vos véritables retours clients.
+          </p>
+          <button class="btn-primary" onclick="showPage('contact')">Demander un devis à La bonne pierre</button>
         </div>
       </div>
     </section>
@@ -260,7 +278,7 @@
             <div class="form-group"><label>Votre nom complet</label><input type="text" placeholder="Jean Dupont" required></div>
             <div class="form-group"><label>Téléphone ou E-mail</label><input type="text" placeholder="06 12 34 56 78" required></div>
             <div class="form-group"><label>Prestation souhaitée</label>
-              <select><option>Construction</option><option>Rénovation</option><option>Création sur-mesure</option></select>
+              <select><option>Construction</option><option>Rénovation</option><option>Création</option></select>
             </div>
             <div class="form-group"><label>Votre message</label><textarea rows="4" placeholder="Décrivez brièvement votre besoin..."></textarea></div>
             <button type="submit" class="btn-primary" style="width:100%;">Envoyer ma demande</button>
